@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pl" data-title-pl="Edvardius" data-title-en="Edvardius">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edvardius</title>
+    <meta name="description" content="Edvardius – muzyka folkowa, gry, rekonstrukcja wczesnego średniowiecza, druk 3D i inne pasje.">
+    <meta property="og:title" content="Edvardius">
+    <meta property="og:description" content="Muzyka folkowa, gry, rekonstrukcja i inne pasje.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#120d0a">
+    <link rel="icon" href="assets/favicon-folk.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/folk.css?v=20261208b">
+    <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(localStorage.getItem("lang")==="en"){d.classList.add("en");d.lang="en";}}catch(e){}})();</script>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="wrap">
+        <a class="brand" href="index.html">Edvardius</a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active"><span data-l="pl">Start</span><span data-l="en">Home</span></a></li>
+            <li><a href="#karta"><span data-l="pl">O mnie</span><span data-l="en">About</span></a></li>
+            <li><a href="#profile"><span data-l="pl">Profile</span><span data-l="en">Profiles</span></a></li>
+            <li><a href="#muzyka"><span data-l="pl">Muzyka</span><span data-l="en">Music</span></a></li>
+            <li><a href="projects.html"><span data-l="pl">Projekty</span><span data-l="en">Projects</span></a></li>
+            <li><a href="career.html"><span data-l="pl">Kariera</span><span data-l="en">Career</span></a></li>
+        </ul>
+        <select id="lang-select" class="lang-select" aria-label="Język / Language">
+            <option value="pl">Polski</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+</nav>
+
+<header class="hero hero--photo">
+    <svg class="hero-scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0a0c18"/>
+                <stop offset=".55" stop-color="#1b1830"/>
+                <stop offset="1" stop-color="#3a2418"/>
+            </linearGradient>
+            <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#f6e7b8" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#f6e7b8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="fireGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#ffb347" stop-opacity=".75"/>
+                <stop offset=".4" stop-color="#e0702e" stop-opacity=".3"/>
+                <stop offset="1" stop-color="#e0702e" stop-opacity="0"/>
+            </radialGradient>
+        </defs>
+        <rect width="1440" height="640" fill="url(#sky)"/>
+        <g fill="#f7ecd0">
+            <circle class="star" cx="120" cy="70" r="1.6"/><circle class="star" cx="260" cy="140" r="1.2"/>
+            <circle class="star" cx="380" cy="50" r="1.8"/><circle class="star" cx="520" cy="110" r="1.1"/>
+            <circle class="star" cx="640" cy="40" r="1.5"/><circle class="star" cx="760" cy="150" r="1.2"/>
+            <circle class="star" cx="880" cy="80" r="1.7"/><circle class="star" cx="980" cy="30" r="1.2"/>
+            <circle class="star" cx="1300" cy="60" r="1.5"/><circle class="star" cx="1390" cy="160" r="1.1"/>
+            <circle class="star" cx="60" cy="200" r="1.1"/><circle class="star" cx="700" cy="210" r="1"/>
+            <circle class="star" cx="450" cy="230" r="1.3"/><circle class="star" cx="1220" cy="200" r="1"/>
+        </g>
+        <g class="scene-moon">
+        <circle cx="880" cy="110" r="110" fill="url(#moonGlow)"/>
+        <circle cx="880" cy="110" r="42" fill="#f3e4b5"/>
+        <circle cx="896" cy="100" r="38" fill="#1b1830" opacity=".55"/>
+        </g>
+        <!-- far hills -->
+        <path d="M0 430 C 180 380 300 400 460 360 S 780 330 960 380 S 1260 350 1440 390 V640 H0Z" fill="#221a2a"/>
+        <!-- spruce line -->
+        <g fill="#17121b">
+            <path d="M40 450 l22 -70 l22 70z"/><path d="M90 455 l16 -52 l16 52z"/><path d="M150 452 l20 -64 l20 64z"/>
+            <path d="M1280 450 l22 -72 l22 72z"/><path d="M1330 456 l16 -50 l16 50z"/><path d="M1380 452 l20 -66 l20 66z"/>
+        </g>
+        <!-- near ground -->
+        <path d="M0 500 C 240 470 420 490 700 470 S 1180 480 1440 470 V640 H0Z" fill="#140f0c"/>
+        <!-- the ash tree -->
+        <g class="scene-tree" fill="#0f0b09" transform="translate(170 0)">
+            <path d="M1010 500 C 1016 430 1012 380 1000 330 L 1030 330 C 1024 380 1028 440 1040 500Z"/>
+            <path d="M1006 360 C 980 330 950 320 920 300 L 925 292 C 958 306 988 318 1012 344Z"/>
+            <path d="M1028 350 C 1060 320 1090 312 1120 296 L 1124 304 C 1094 320 1066 334 1036 362Z"/>
+            <ellipse cx="1015" cy="270" rx="150" ry="85"/>
+            <ellipse cx="930" cy="300" rx="80" ry="50"/>
+            <ellipse cx="1105" cy="295" rx="85" ry="52"/>
+            <ellipse cx="1010" cy="210" rx="95" ry="60"/>
+        </g>
+        <!-- campfire -->
+        <g class="scene-fire">
+        <circle class="glow" cx="760" cy="520" r="170" fill="url(#fireGlow)"/>
+        <g>
+            <path d="M730 540 L790 522 M732 522 L792 540" stroke="#3a2416" stroke-width="8" stroke-linecap="round"/>
+            <path class="flame" d="M760 528 C 742 510 746 490 760 466 C 774 490 778 510 760 528Z" fill="#ffb347"/>
+            <path class="flame" d="M760 528 C 750 516 752 502 760 488 C 768 502 770 516 760 528Z" fill="#fff0b0"/>
+        </g>
+        </g>
+        <!-- musicians around the fire -->
+        <g class="scene-band" fill="#0b0807">
+            <circle cx="680" cy="488" r="11"/><path d="M666 500 h28 l6 42 h-40z"/>
+            <path d="M694 506 l34 -18 l3 5 l-33 18z"/>
+            <circle cx="845" cy="486" r="11"/><path d="M831 498 h28 l6 44 h-40z"/>
+            <ellipse cx="822" cy="520" rx="13" ry="15"/>
+            <circle cx="905" cy="492" r="10"/><path d="M892 503 h26 l5 39 h-36z"/>
+            <path d="M890 508 l-22 -14 l3 -4 l22 14z"/>
+        </g>
+    </svg>
+    <div class="wrap hero-grid">
+        <div class="hero-text">
+        <p class="greeting"><span data-l="pl">Bądź pozdrowiony, wędrowcze</span><span data-l="en">Well met, traveller</span></p>
+        <h1>Edvardius</h1>
+        <p class="lead">
+            <span data-l="pl">Bard z buzuki, fletami i altówką, twórca aplikacji i gier, rekonstruktor wczesnego średniowiecza i majsterkowicz. Rozgość się przy ognisku – oto opowieść o tym, czym się param.</span>
+            <span data-l="en">A bard with a bouzouki, flutes and a viola, a maker of apps and games, an early medieval reenactor and a tinkerer. Pull up a seat by the fire – here's the tale of what I do.</span>
+        </p>
+        <div class="btns">
+            <a class="btn primary" href="game/gdzie-bywal-jesion.html"><span data-l="pl">Zagraj w grę</span><span data-l="en">Play the game</span></a>
+            <a class="btn" href="#muzyka"><span data-l="pl">Posłuchaj zespołu</span><span data-l="en">Hear the band</span></a>
+            <a class="btn" href="projects.html"><span data-l="pl">Projekty</span><span data-l="en">Projects</span></a>
+        </div>
+        </div>
+        <!-- Portrait photo: assets/background.jpg. To go back to the illustrated scene, remove the hero photo modifier class from the header element. -->
+        <figure class="portrait">
+            <div class="portrait-frame">
+                <img src="assets/background.jpg" alt="Edvardius gra na buzuki wśród namiotów obozowiska" data-alt-en="Edvardius playing the bouzouki among camp tents" width="852" height="568">
+            </div>
+            <div class="embers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </figure>
+    </div>
+</header>
+
+<section id="karta" class="reveal">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="ornament">✦</div>
+            <h2><span data-l="pl">Karta postaci</span><span data-l="en">Character sheet</span></h2>
+            <p><span data-l="pl">Klasy, w których rozwijam się po drodze.</span><span data-l="en">The classes I've been levelling along the way.</span></p>
+        </div>
+        <div class="grid cols-3">
+            <div class="parchment trait">
+                <div class="sigil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+                <p class="cls"><span data-l="pl">Klasa</span><span data-l="en">Class</span></p>
+                <h3>Bard</h3>
+                <p><span data-l="pl">Muzyka folkowa i metalowa, gra na różnych instrumentach i śpiew. W zespole Co Słyszał Jesion gram na buzuki irlandzkim, wszelkiej maści fletach i fujarkach oraz na altówce.</span><span data-l="en">Folk and metal music, playing various instruments and singing. In Co Słyszał Jesion I play Irish bouzouki, all sorts of flutes and whistles, and viola.</span></p>
+            </div>
+            <a class="parchment trait" href="projects.html">
+                <div class="sigil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></div>
+                <p class="cls"><span data-l="pl">Klasa</span><span data-l="en">Class</span></p>
+                <h3><span data-l="pl">Wynalazca</span><span data-l="en">Artificer</span></h3>
+                <p><span data-l="pl">Aplikacje na Androida, programy ułatwiające życie, czasem też gry.</span><span data-l="en">Android apps, programs that make life easier, and sometimes games.</span></p>
+            </a>
+            <a class="parchment trait" href="https://steamcommunity.com/id/edvardius" target="_blank" rel="noopener">
+                <div class="sigil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg></div>
+                <p class="cls"><span data-l="pl">Klasa</span><span data-l="en">Class</span></p>
+                <h3><span data-l="pl">Poszukiwacz przygód</span><span data-l="en">Adventurer</span></h3>
+                <p><span data-l="pl">Gry komputerowe i VR, a do tego scena moderska.</span><span data-l="en">Video games and VR, plus the modding scene.</span></p>
+            </a>
+            <a class="parchment trait" href="https://www.thingiverse.com/edvardius/designs" target="_blank" rel="noopener">
+                <div class="sigil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>
+                <p class="cls"><span data-l="pl">Klasa</span><span data-l="en">Class</span></p>
+                <h3><span data-l="pl">Rzemieślnik</span><span data-l="en">Artisan</span></h3>
+                <p><span data-l="pl">Druk 3D i projektowanie części, majsterkowanie i szycie. Projekty do druku wrzucam na Thingiverse.</span><span data-l="en">3D printing and part design, tinkering and sewing. I share printable designs on Thingiverse.</span></p>
+            </a>
+            <div class="parchment trait">
+                <div class="sigil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg></div>
+                <p class="cls"><span data-l="pl">Klasa</span><span data-l="en">Class</span></p>
+                <h3><span data-l="pl">Siłacz</span><span data-l="en">Strongman</span></h3>
+                <p><span data-l="pl">Podnoszenie ciężkiego, trójbój siłowy – przysiad, wyciskanie i martwy ciąg z wynikami odpowiednio 160, 110 i 180 kg.</span><span data-l="en">Lifting heavy things, powerlifting – squat, bench press and deadlift, at 160, 110 and 180 kg respectively.</span></p>
+            </div>
+            <a class="parchment trait" href="https://leniwarekonstrukcja.wordpress.com/" target="_blank" rel="noopener">
+                <div class="sigil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 7v10M8 11h8"/></svg></div>
+                <p class="cls"><span data-l="pl">Klasa</span><span data-l="en">Class</span></p>
+                <h3><span data-l="pl">Rekonstruktor</span><span data-l="en">Reenactor</span></h3>
+                <p><span data-l="pl">Rekonstrukcja historyczna wczesnego średniowiecza. Trochę o niej pisałem na blogu Leniwa Rekonstrukcja.</span><span data-l="en">Early medieval historical reenactment. I wrote about it now and then on the Leniwa Rekonstrukcja blog.</span></p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="profile" class="reveal">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="ornament">✦</div>
+            <h2><span data-l="pl">Gdzie mnie spotkasz</span><span data-l="en">Where to find me</span></h2>
+            <p><span data-l="pl">Zbiór treści, które zamieściłem w sieci.</span><span data-l="en">A collection of content I've published online.</span></p>
+        </div>
+        <div class="grid cols-4">
+            <a class="parchment profile" href="https://www.youtube.com/@Edvardius" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/YouTube_Logo_2017.svg/1280px-YouTube_Logo_2017.svg.png" alt="YouTube" loading="lazy"></div>
+                <h3>YouTube</h3>
+                <p><span data-l="pl">Głównie nagrana przeze mnie muzyka i kilkanaście tematycznych playlist.</span><span data-l="en">Mostly music I recorded, plus over a dozen themed playlists.</span></p>
+            </a>
+            <a class="parchment profile" href="https://soundcloud.com/edvardius" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Soundcloud_logo.svg/1280px-Soundcloud_logo.svg.png" alt="SoundCloud" loading="lazy"></div>
+                <h3>SoundCloud</h3>
+                <p><span data-l="pl">Muzyka, którą tworzyłem lub współtworzyłem.</span><span data-l="en">Music I've created or co-created.</span></p>
+            </a>
+            <a class="parchment profile" href="https://play.google.com/store/apps/developer?id=Edworld+Software" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Google_Play_2022_logo.svg/1280px-Google_Play_2022_logo.svg.png" alt="Google Play" loading="lazy"></div>
+                <h3>Google Play</h3>
+                <p><span data-l="pl">Moje aplikacje i gry jako Edworld Software.</span><span data-l="en">My apps and games as Edworld Software.</span></p>
+            </a>
+            <a class="parchment profile" href="https://github.com/edvardius" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://1000logos.net/wp-content/uploads/2021/05/GitHub-logo.png" alt="GitHub" loading="lazy"></div>
+                <h3>GitHub</h3>
+                <p><span data-l="pl">Moje dawne programistyczne przypadki.</span><span data-l="en">My old programming escapades.</span></p>
+            </a>
+            <a class="parchment profile" href="https://www.linkedin.com/in/micha%C5%82-tyszkiewicz" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/LinkedIn_2021.svg/1280px-LinkedIn_2021.svg.png" alt="LinkedIn" loading="lazy"></div>
+                <h3>LinkedIn</h3>
+                <p><span data-l="pl">Mój profil zawodowy.</span><span data-l="en">My professional profile.</span></p>
+            </a>
+            <a class="parchment profile" href="https://next.nexusmods.com/profile/edvardius" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Nexus-Mods_logo.png" alt="Nexus Mods" loading="lazy"></div>
+                <h3>Nexus Mods</h3>
+                <p><span data-l="pl">Moje powiązanie ze sceną moderską.</span><span data-l="en">My involvement in the modding scene.</span></p>
+            </a>
+            <a class="parchment profile" href="https://www.thingiverse.com/edvardius/designs" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://cdn.thingiverse.com/site/assets/Thingiverse_About_Banner.jpg" alt="Thingiverse" loading="lazy"></div>
+                <h3>Thingiverse</h3>
+                <p><span data-l="pl">Mój wkład w scenę druku 3D.</span><span data-l="en">My contribution to the 3D printing scene.</span></p>
+            </a>
+            <a class="parchment profile" href="https://leniwarekonstrukcja.wordpress.com/" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://leniwarekonstrukcja.wordpress.com/wp-content/uploads/2020/05/cropped-38734209_1112738405541572_8306306707097649152_o.jpg" alt="Leniwa Rekonstrukcja" loading="lazy"></div>
+                <h3>Leniwa Rekonstrukcja</h3>
+                <p><span data-l="pl">Rzadko aktualizowany blog o rekonstrukcji historycznej.</span><span data-l="en">A rarely updated blog about historical reenactment.</span></p>
+            </a>
+            <a class="parchment profile" href="https://steamcommunity.com/id/edvardius" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/New_Steam_Logo_with_name.jpg/1280px-New_Steam_Logo_with_name.jpg" alt="Steam" loading="lazy"></div>
+                <h3>Steam</h3>
+                <p><span data-l="pl">Gry, w które grałem, moje recenzje i osiągnięcia.</span><span data-l="en">Games I've played, my reviews and achievements.</span></p>
+            </a>
+            <a class="parchment profile" href="https://open.spotify.com/user/pww4d5baxq9tj079oerkuh7e6" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Spotify_logo_with_text.svg/1280px-Spotify_logo_with_text.svg.png" alt="Spotify" loading="lazy"></div>
+                <h3>Spotify</h3>
+                <p><span data-l="pl">Muzyka, której słucham, oraz trochę playlist.</span><span data-l="en">Music I listen to, plus a few playlists.</span></p>
+            </a>
+            <a class="parchment profile" href="https://www.last.fm/user/edvardius" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Lastfm_logo.svg/1280px-Lastfm_logo.svg.png" alt="Last.fm" loading="lazy"></div>
+                <h3>Last.fm</h3>
+                <p><span data-l="pl">Muzyka, której słuchałem i/lub słucham.</span><span data-l="en">Music I've listened to and/or still listen to.</span></p>
+            </a>
+            <a class="parchment profile" href="https://www.facebook.com/edvardius" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://socialpress.pl/wp-content/uploads/2015/07/facebook_2015_logo.png" alt="Facebook" loading="lazy"></div>
+                <h3>Facebook</h3>
+                <p><span data-l="pl">Mój profil na Facebooku.</span><span data-l="en">My Facebook profile.</span></p>
+            </a>
+            <a class="parchment profile" href="https://www.reddit.com/user/Edvardius/" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://1000logos.net/wp-content/uploads/2017/05/Reddit-Logo-500x281.png" alt="Reddit" loading="lazy"></div>
+                <h3>Reddit</h3>
+                <p><span data-l="pl">Mój profil na Reddicie.</span><span data-l="en">My Reddit profile.</span></p>
+            </a>
+            <a class="parchment profile" href="https://www.deviantart.com/edvardius" target="_blank" rel="noopener">
+                <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/DeviantArt_Logo.svg/1280px-DeviantArt_Logo.svg.png" alt="DeviantArt" loading="lazy"></div>
+                <h3>DeviantArt</h3>
+                <p><span data-l="pl">Rzeczy, które rysowałem w zamierzchłych czasach.</span><span data-l="en">Things I drew in days of yore.</span></p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="muzyka" class="reveal">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="ornament">✦</div>
+            <h2><span data-l="pl">Muzyka</span><span data-l="en">Music</span></h2>
+        </div>
+        <div class="band">
+            <div class="story">
+                <h2>Co Słyszał Jesion</h2>
+                <p class="dropcap"><span data-l="pl">Grupa opowieściarsko-muzyczna: baśnie, mity i opowiadania – zarówno z literatury, jak i nasze własne – opowiadane przy akompaniamencie ponad 30 instrumentów etnicznych. Najbliżej nam do słuchowiska i gawędy, a repertuar adresujemy do dorosłej widowni.</span><span data-l="en">A storytelling and music group: fairy tales, myths and stories – both from literature and our own – told to the accompaniment of more than 30 ethnic instruments. Our shows are closest to a radio play or a fireside tale, and our repertoire is aimed at adult audiences.</span></p>
+                <p><span data-l="pl">W zespole gram na buzuki irlandzkim, wszelkiej maści fletach i fujarkach oraz na altówce. Moje wcześniejsze nagrania znajdziesz na YouTube i SoundCloudzie.</span><span data-l="en">In the group I play Irish bouzouki, all sorts of flutes and whistles, and viola. My earlier recordings are on YouTube and SoundCloud.</span></p>
+            </div>
+            <div class="links">
+                <a class="btn primary" href="https://coslyszaljesion.pl/" target="_blank" rel="noopener">coslyszaljesion.pl</a>
+                <a class="btn" href="https://www.youtube.com/@cosyszajesion2586" target="_blank" rel="noopener"><span data-l="pl">Kanał YouTube</span><span data-l="en">YouTube channel</span></a>
+                <a class="btn" href="https://www.facebook.com/coslyszaljesion" target="_blank" rel="noopener">Facebook</a>
+                <a class="btn" href="https://open.spotify.com/show/0wPLgSLLPZH7hNhwCoLKhR" target="_blank" rel="noopener">Spotify</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="ornament">✦</div>
+            <h2><span data-l="pl">Opowieść w grze</span><span data-l="en">A tale in a game</span></h2>
+        </div>
+        <div class="tale">
+            <div class="art" aria-hidden="true">
+                <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice">
+                    <defs>
+                        <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#1d2a4a"/><stop offset=".6" stop-color="#5b4a5e"/><stop offset="1" stop-color="#c47a45"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="300" fill="url(#dusk)"/>
+                    <path d="M0 170 L60 120 L110 160 L170 100 L230 155 L290 110 L350 150 L400 125 V300 H0Z" fill="#2c2a3a"/>
+                    <path d="M0 210 C 80 195 160 205 240 195 S 360 200 400 192 V300 H0Z" fill="#273524"/>
+                    <path d="M0 245 C 120 235 260 250 400 238 V300 H0Z" fill="#1b2619"/>
+                    <path d="M260 236 q30 -10 60 0 q-10 14 -30 14 q-20 0 -30 -14z" fill="#3b2617"/>
+                    <path d="M290 236 v-40" stroke="#3b2617" stroke-width="3"/>
+                    <path d="M291 200 q24 12 0 30z" fill="#d9c49a"/>
+                    <g fill="#0f0d0b">
+                        <rect x="88" y="150" width="9" height="80" fill="#2a1b10"/>
+                        <circle cx="92" cy="140" r="34" fill="#1d3220"/><circle cx="70" cy="155" r="20" fill="#223b25"/><circle cx="114" cy="155" r="20" fill="#223b25"/>
+                        <circle cx="150" cy="222" r="6"/><rect x="145" y="228" width="10" height="20" rx="3"/>
+                        <circle cx="175" cy="220" r="6"/><rect x="170" y="226" width="10" height="22" rx="3"/>
+                        <circle cx="200" cy="224" r="6"/><rect x="195" y="230" width="10" height="18" rx="3"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="body">
+                <h3>Gdzie Bywał Jesion</h3>
+                <p class="sub"><span data-l="pl">Gra 3D w przeglądarce o wędrówce mojego zespołu</span><span data-l="en">A 3D browser game about my band's travels</span></p>
+                <p><span data-l="pl">Prowadzisz muzyków Co Słyszał Jesion przez kolejne krainy, odblokowujesz 12 instrumentów i grasz słuchaczom prawdziwy repertuar zespołu. Pory roku, noce przy ogniskach pod gwiazdami i fiordy, które przemierzasz łodzią wikingów.</span><span data-l="en">Lead the musicians of Co Słyszał Jesion through a series of lands, unlock 12 instruments and play the band's real repertoire to listeners. Seasons, nights by the campfire under the stars, and fjords you cross in a Viking boat.</span></p>
+                <div class="btns">
+                    <a class="btn primary" href="game/gdzie-bywal-jesion.html"><span data-l="pl">Zagraj</span><span data-l="en">Play</span></a>
+                    <a class="btn" href="projects.html"><span data-l="pl">Inne projekty</span><span data-l="en">Other projects</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="wrap">
+        <div class="rune" title="Edvardius">ᛖᛞᚹᚨᚱᛞᛁᚢᛋ</div>
+        <span>© <span data-year>2026</span> Edvardius</span> ·
+        <a data-mail href="#"><span data-l="pl">Napisz do mnie</span><span data-l="en">Write to me</span></a> ·
+        <a href="privacy_policy.html"><span data-l="pl">Polityka prywatności</span><span data-l="en">Privacy policy</span></a>
+    </div>
+</footer>
+
+<script src="assets/site.js?v=20261208b"></script>
+</body>
+</html>
