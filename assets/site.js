@@ -85,7 +85,9 @@
                 entry.target.querySelectorAll("[data-count]").forEach(animateCounter);
                 observer.unobserve(entry.target);
             });
-        }, { threshold: 0.12 });
+        // Threshold 0: a ratio threshold never fires for sections taller than
+        // the viewport (e.g. the long project list on phones).
+        }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
         document.querySelectorAll(".reveal").forEach(function (el) { observer.observe(el); });
     } else {
         document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });

@@ -3,37 +3,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edworld Software - Privacy Policy</title>
+    <title>Edworld Software – Privacy Policy</title>
+    <meta name="description" content="Privacy policy for Edworld Software apps on Google Play: Asteroeds, Simple Notes and Simple Navigator.">
     <style>
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
-            padding: 20px;
+            padding: 24px 16px 48px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #222;
+            background: #fafafa;
         }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { text-align: center; margin: 0 0 8px; }
+        .updated { text-align: center; color: #666; margin: 0 0 24px; }
+        .langs { text-align: center; margin-bottom: 32px; }
+        h2 { margin-top: 36px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+        h3 { margin-top: 24px; }
+        hr { margin: 48px 0; border: 0; border-top: 2px solid #ccc; }
+        a { color: #0b5cad; }
+
+        /* Language switch: with JavaScript only one language is shown;
+           without JavaScript both sections stay visible. */
+        .langs button {
+            font: inherit;
+            padding: 4px 14px;
+            margin: 0 4px;
+            border: 1px solid #0b5cad;
+            border-radius: 4px;
+            background: #fff;
+            color: #0b5cad;
+            cursor: pointer;
         }
-        h1 {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        p {
-            margin-bottom: 20px;
-        }
+        .langs button[aria-pressed="true"] { background: #0b5cad; color: #fff; }
+        html.lang-pl #en, html.lang-pl .title-en, html.lang-pl .updated-en,
+        html.lang-en #pl, html.lang-en .title-pl, html.lang-en .updated-pl,
+        html.lang-pl hr, html.lang-en hr { display: none; }
+        html:not(.lang-pl):not(.lang-en) .title-pl::before,
+        html:not(.lang-pl):not(.lang-en) .updated-pl::before { content: " / "; }
     </style>
+    <script>
+        // Pick the language before first paint: URL hash, then the site's saved choice, then the browser language.
+        (function () {
+            var lang = null;
+            if (location.hash === "#pl" || location.hash === "#en") { lang = location.hash.slice(1); }
+            if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) { /* storage unavailable */ } }
+            if (lang !== "pl" && lang !== "en") {
+                lang = (navigator.language || "").toLowerCase().indexOf("pl") === 0 ? "pl" : "en";
+            }
+            document.documentElement.className = "lang-" + lang;
+            document.documentElement.lang = lang;
+        })();
+    </script>
 </head>
 <body>
-    <div class="container">
-        <h1>Edworld Software - Privacy Policy</h1>
-        <p>This privacy policy sets out how I collect and process personal data collected from users when using my application, Asteroeds.</p>
-        <h2>1. General Information</h2>
-        <p>My application, Asteroeds, doesn't collect any personal data nor process any user data. The only data stored is a high-score in the text file.</p>
-        <h2>2. Technologies Used</h2>
-        <p>I do not use any tracking technologies or cookies.</p>
-        <h2>3. Contact</h2>
-        <p>If you have any questions regarding this privacy policy, please contact me via application through which you accessed this website.</p>
-        <p>Last Updated: May 23, 2025</p>
-    </div>
+<div class="container">
+
+    <h1><span class="title-en">Edworld Software – Privacy Policy</span><span class="title-pl" lang="pl">Edworld Software – Polityka prywatności</span></h1>
+    <p class="updated"><span class="updated-en">Last updated: December 14, 2026</span><span class="updated-pl" lang="pl">Ostatnia aktualizacja: 14 grudnia 2026</span></p>
+    <p class="langs">
+        <noscript><a href="#en">English</a> · <a href="#pl">Polski</a></noscript>
+        <button type="button" data-lang="en" hidden>English</button>
+        <button type="button" data-lang="pl" hidden>Polski</button>
+    </p>
+
+    <!-- ============================ ENGLISH ============================ -->
+    <section id="en" lang="en">
+        <h2>1. Scope</h2>
+        <p>This privacy policy applies to all apps published on Google Play under the developer name <strong>Edworld Software</strong>, including:</p>
+        <ul>
+            <li>Asteroeds</li>
+            <li>Simple Notes</li>
+            <li>Simple Navigator</li>
+        </ul>
+        <p>It also applies to any future apps published under the same developer name, unless a separate privacy policy is provided for a given app.</p>
+
+        <h2>2. General principles</h2>
+        <ul>
+            <li>I do not require you to create an account and I do not ask for your name, email address or other personal details.</li>
+            <li>I do not run my own servers, so the apps do not send your data to me.</li>
+            <li>The apps contain no advertising and no in-app purchases, and I do not sell or share your data for marketing.</li>
+            <li>Everything you create or set in the apps is stored only on your device.</li>
+        </ul>
+
+        <h2>3. Details for each app</h2>
+
+        <h3>Asteroeds</h3>
+        <p>The game stores only your score and best score on the device. It does not request any special permissions.</p>
+        <p>The game is built with the Unity engine. The Unity engine may automatically collect technical diagnostic data (for example device model, operating system version and app performance or crash information) and send it to Unity Technologies to help improve the engine. This data is processed by Unity under its own privacy policy: <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">unity.com/legal/privacy-policy</a>.</p>
+
+        <h3>Simple Notes</h3>
+        <p>Your notes and app settings are stored only in the app's private storage on your device. The app does not request internet access and does not send your notes anywhere. When you share text from another app to Simple Notes, it is saved as a note on your device.</p>
+
+        <h3>Simple Navigator</h3>
+        <p>The app asks for permission to access your device's location (precise and approximate). Your location is used only on the device to show your position and the direction and distance to the point you choose. The app does not store your location history and does not send your location to me.</p>
+        <p>To display the map, the app downloads map tiles over the internet from third-party map providers: Esri (ArcGIS), Geoportal.gov.pl (Polish Head Office of Geodesy and Cartography) and EOX (Sentinel-2 cloudless). As with any internet request, these providers receive your IP address and the identifiers of the map tiles being downloaded, which show the area of the map you are viewing. The app saves only your chosen map type on the device.</p>
+
+        <h2>4. Backups</h2>
+        <p>Simple Notes and Simple Navigator allow the standard Android backup. If you have backup turned on in your device settings, Android may include the app data (for example your notes) in your device backup in your Google account. This is controlled by you in Android settings and is handled by Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+
+        <h2>5. Google Play</h2>
+        <p>The apps are distributed through Google Play. Google may collect information related to downloading, installing and using apps (for example crash reports and install statistics) under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. As the developer, I can see only anonymous, aggregated statistics in the Google Play Console.</p>
+
+        <h2>6. Deleting your data</h2>
+        <p>Because all data is stored on your device, you can delete it at any time by clearing the app's data in Android settings or by uninstalling the app.</p>
+
+        <h2>7. Children</h2>
+        <p>The apps do not knowingly collect personal data from anyone, including children.</p>
+
+        <h2>8. Changes to this policy</h2>
+        <p>If an app starts processing data in a new way, I will update this page and change the date at the top.</p>
+
+        <h2>9. Contact</h2>
+        <p>If you have any questions about this privacy policy, please contact me using the developer email address listed on the app's page on Google Play.</p>
+    </section>
+
+    <hr>
+
+    <!-- ============================ POLSKI ============================ -->
+    <section id="pl" lang="pl">
+        <h2>1. Zakres</h2>
+        <p>Niniejsza polityka prywatności dotyczy wszystkich aplikacji opublikowanych w Google Play pod nazwą dewelopera <strong>Edworld Software</strong>, w tym:</p>
+        <ul>
+            <li>Asteroeds</li>
+            <li>Simple Notes</li>
+            <li>Simple Navigator</li>
+        </ul>
+        <p>Dotyczy także przyszłych aplikacji wydanych pod tą samą nazwą dewelopera, chyba że dana aplikacja ma osobną politykę prywatności.</p>
+
+        <h2>2. Zasady ogólne</h2>
+        <ul>
+            <li>Nie wymagam zakładania konta i nie proszę o imię, adres e-mail ani inne dane osobowe.</li>
+            <li>Nie prowadzę własnych serwerów, więc aplikacje nie wysyłają mi żadnych Twoich danych.</li>
+            <li>Aplikacje nie zawierają reklam ani zakupów w aplikacji, a Twoich danych nie sprzedaję ani nie udostępniam w celach marketingowych.</li>
+            <li>Wszystko, co tworzysz lub ustawiasz w aplikacjach, jest przechowywane wyłącznie na Twoim urządzeniu.</li>
+        </ul>
+
+        <h2>3. Szczegóły dla poszczególnych aplikacji</h2>
+
+        <h3>Asteroeds</h3>
+        <p>Gra zapisuje na urządzeniu wyłącznie aktualny i najlepszy wynik. Nie wymaga żadnych specjalnych uprawnień.</p>
+        <p>Gra jest zbudowana na silniku Unity. Silnik Unity może automatycznie zbierać techniczne dane diagnostyczne (np. model urządzenia, wersję systemu, informacje o wydajności lub awariach aplikacji) i przesyłać je do Unity Technologies w celu ulepszania silnika. Dane te są przetwarzane przez Unity zgodnie z jego polityką prywatności: <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">unity.com/legal/privacy-policy</a>.</p>
+
+        <h3>Simple Notes</h3>
+        <p>Notatki i ustawienia aplikacji są przechowywane wyłącznie w prywatnej pamięci aplikacji na Twoim urządzeniu. Aplikacja nie ma dostępu do internetu i nigdzie nie wysyła Twoich notatek. Tekst udostępniony do Simple Notes z innej aplikacji jest zapisywany jako notatka na urządzeniu.</p>
+
+        <h3>Simple Navigator</h3>
+        <p>Aplikacja prosi o dostęp do lokalizacji urządzenia (dokładnej i przybliżonej). Lokalizacja jest używana wyłącznie na urządzeniu, aby pokazać Twoją pozycję oraz kierunek i odległość do wybranego punktu. Aplikacja nie zapisuje historii lokalizacji i nie wysyła mi Twojej lokalizacji.</p>
+        <p>Aby wyświetlić mapę, aplikacja pobiera przez internet fragmenty map (kafelki) od zewnętrznych dostawców: Esri (ArcGIS), Geoportal.gov.pl (Główny Urząd Geodezji i Kartografii) oraz EOX (Sentinel-2 cloudless). Jak przy każdym połączeniu internetowym, dostawcy ci otrzymują Twój adres IP oraz identyfikatory pobieranych kafelków, które wskazują oglądany obszar mapy. Aplikacja zapisuje na urządzeniu jedynie wybrany rodzaj mapy.</p>
+
+        <h2>4. Kopie zapasowe</h2>
+        <p>Simple Notes i Simple Navigator dopuszczają standardową kopię zapasową Androida. Jeśli masz ją włączoną w ustawieniach urządzenia, Android może dołączyć dane aplikacji (np. notatki) do kopii zapasowej urządzenia na Twoim koncie Google. Decydujesz o tym w ustawieniach Androida, a kopię obsługuje Google zgodnie ze swoją <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener">Polityką prywatności Google</a>.</p>
+
+        <h2>5. Google Play</h2>
+        <p>Aplikacje są dystrybuowane przez Google Play. Google może zbierać informacje związane z pobieraniem, instalacją i używaniem aplikacji (np. raporty o awariach, statystyki instalacji) zgodnie z <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener">Polityką prywatności Google</a>. Jako deweloper widzę w Konsoli Google Play wyłącznie anonimowe, zbiorcze statystyki.</p>
+
+        <h2>6. Usuwanie danych</h2>
+        <p>Ponieważ wszystkie dane są przechowywane na Twoim urządzeniu, możesz je w każdej chwili usunąć, czyszcząc dane aplikacji w ustawieniach Androida lub odinstalowując aplikację.</p>
+
+        <h2>7. Dzieci</h2>
+        <p>Aplikacje świadomie nie zbierają danych osobowych od nikogo, w tym od dzieci.</p>
+
+        <h2>8. Zmiany polityki</h2>
+        <p>Jeśli któraś aplikacja zacznie przetwarzać dane w nowy sposób, zaktualizuję tę stronę i zmienię datę u góry.</p>
+
+        <h2>9. Kontakt</h2>
+        <p>W razie pytań dotyczących tej polityki prywatności skontaktuj się ze mną przez adres e-mail dewelopera podany na stronie aplikacji w Google Play.</p>
+    </section>
+
+</div>
+<script>
+    (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll(".langs button");
+
+        function apply(lang) {
+            root.className = "lang-" + lang;
+            root.lang = lang;
+            document.title = lang === "pl"
+                ? "Edworld Software – Polityka prywatności"
+                : "Edworld Software – Privacy Policy";
+            buttons.forEach(function (b) {
+                b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+            });
+        }
+
+        buttons.forEach(function (b) {
+            b.hidden = false;
+            b.addEventListener("click", function () {
+                var lang = b.getAttribute("data-lang");
+                apply(lang);
+                try { localStorage.setItem("lang", lang); } catch (e) { /* storage unavailable */ }
+                history.replaceState(null, "", "#" + lang);
+            });
+        });
+
+        apply(root.lang === "pl" ? "pl" : "en");
+    })();
+</script>
 </body>
 </html>
