@@ -16,6 +16,9 @@
   #status b { color:var(--accent); }
   #status.collapsed > * { display:none; }
   #status.collapsed::after { content:'Tab – informacje'; font-size:12px; opacity:.75; }
+  /* Tab hides the map credits too; the sources stay named in small print under the Tab note (their terms require it). */
+  body.infoHidden #attr { display:none; }
+  body.infoHidden #status.collapsed::after { content:'Tab – informacje\A© Esri, GUGiK, OpenStreetMap, Mapterhorn'; white-space:pre; line-height:1.4; }
   #mini { top:12px; right:12px; padding:6px; }
   #mini canvas { display:block; border-radius:6px; }
   #speed { right:12px; bottom:12px; text-align:right; min-width:150px; }
@@ -34,6 +37,10 @@
   body.inmenu #status, body.inmenu #mini, body.inmenu #speed, body.inmenu #street, body.inmenu #help { visibility:hidden; }
   #start { position:absolute; inset:0; z-index:10; display:flex; overflow-y:auto; padding:clamp(12px,4vw,40px);
     background:radial-gradient(ellipse at center, rgba(14,22,30,.25) 0, rgba(14,22,30,.6) 100%); font-family:Fredoka, system-ui, sans-serif; }
+  /* The title card stays in the middle of the screen; the key list is placed beside it on the right
+     (positionKeys), its top level with the card's top. */
+  #start .kpanel { position:absolute; }
+  #start .kpanel[hidden] { display:none; }
   #start .mpanel { width:min(420px,100%); margin:auto; display:flex; flex-direction:column; gap:12px; color:#fff8e6;
     background:rgba(14,22,30,.66); backdrop-filter:blur(6px); border-radius:22px; padding:18px 20px; box-shadow:0 12px 40px rgba(0,0,0,.35); }
   #logo { width:100%; height:auto; filter:drop-shadow(0 6px 18px rgba(0,0,0,.35)); }
@@ -55,9 +62,14 @@
   .sndrow { display:flex; gap:10px; align-items:center; }
   .vol { flex:1; display:flex; flex-direction:column; font-size:13px; gap:2px; opacity:.9; }
   .vol input { width:100%; accent-color:var(--accent); min-height:28px; }
-  details.ctrl { background:rgba(255,248,230,.08); border-radius:14px; padding:8px 12px; font-size:13px; }
-  details.ctrl summary { cursor:pointer; font-weight:600; font-size:15px; }
-  details.ctrl kbd { background:rgba(255,248,230,.18); border-radius:4px; padding:0 5px; font:12px monospace; }
+  #start .kpanel { width:460px; margin:0; color:#fff8e6; background:rgba(14,22,30,.66); backdrop-filter:blur(6px);
+    border-radius:22px; padding:16px 20px; box-shadow:0 12px 40px rgba(0,0,0,.35); font-size:13px; }
+  .kpanel h2 { margin:0 0 6px; font-size:20px; }
+  .kpanel h3 { margin:12px 0 4px; font-size:14px; color:var(--accent); font-weight:600; }
+  .kpanel table { width:100%; border-collapse:collapse; }
+  .kpanel td { padding:2px 0; vertical-align:top; }
+  .kpanel td:first-child { white-space:nowrap; padding-right:10px; width:1%; }
+  .kpanel kbd { background:rgba(255,248,230,.18); border-radius:4px; padding:0 5px; font:12px monospace; }
   select, button { font:inherit; }
   #toast { left:50%; top:62px; transform:translateX(-50%); display:none; }
 </style>
@@ -76,7 +88,7 @@
 <div id="help" class="panel">
   <kbd>W</kbd>/<kbd>↑</kbd> gaz · <kbd>S</kbd>/<kbd>↓</kbd> hamulec/wsteczny · <kbd>A</kbd><kbd>D</kbd> skręt · <kbd>Spacja</kbd> ręczny<br>
   <kbd>1</kbd> satelita Esri · <kbd>2</kbd> topo PL (GUGiK) · <kbd>3</kbd> Esri Streets · <kbd>4</kbd> ortofotomapa GUGiK<br>
-  <kbd>M</kbd> następna mapa · <kbd>B</kbd> budynki on/off · <kbd>U</kbd> drogi 3D on/off · <kbd>T</kbd> dachy ze zdjęć on/off · <kbd>C</kbd> kamera · mysz: obrót kamery (kółko: odległość, środkowy przycisk: reset) · <kbd>F</kbd> wysiądź / wsiądź (każde auto, łódka, autobus i tramwaj przy otwartych drzwiach) · <kbd>G</kbd> przywołaj auto · pieszo <kbd>Shift</kbd> bieg, <kbd>Spacja</kbd> skok · pieszo <kbd>LPM</kbd> cios · <kbd>Tab</kbd> zwiń informacje · <kbd>R</kbd> powrót na drogę · <kbd>V</kbd> dźwięk · <kbd>Esc</kbd> menu · <kbd>H</kbd> pomoc
+  <kbd>M</kbd> następna mapa · <kbd>B</kbd> budynki on/off · <kbd>U</kbd> drogi 3D on/off · <kbd>T</kbd> dachy ze zdjęć on/off · <kbd>C</kbd> kamera · mysz: obrót kamery (kółko: odległość, środkowy przycisk: reset) · <kbd>F</kbd> wysiądź / wsiądź (każde auto, łódka, autobus i tramwaj przy otwartych drzwiach) · <kbd>G</kbd> przywołaj auto · pieszo <kbd>Shift</kbd> bieg, <kbd>Spacja</kbd> skok · pieszo <kbd>LPM</kbd> cios · <kbd>Tab</kbd> zwiń informacje · <kbd>R</kbd> powrót na drogę · <kbd>V</kbd> dźwięk · <kbd>`</kbd> / lewy <kbd>Ctrl</kbd> kursor · <kbd>Esc</kbd> menu · <kbd>H</kbd> pomoc
 </div>
 
 <div id="start">
@@ -116,6 +128,7 @@
     <p class="tag">Jazda po prawdziwych ulicach Gdańska: mapy, budynki 3D, tramwaje, pociągi i woda. Wysiądź, pospaceruj, weź łódkę.</p>
     <button class="mbtn primary" id="resume" style="display:none">Wróć do jazdy</button>
     <button class="mbtn primary" id="go">Jedź</button>
+    <button class="mbtn small" id="keysBtn" aria-expanded="false" aria-controls="keysPanel">⌨ Sterowanie</button>
     <div class="season">
       <span class="slabel">Miejsce startu</span>
       <div class="selrow"><button class="arr" id="plPrev" aria-label="Poprzednie miejsce">◀</button><output id="plName"></output><button class="arr" id="plNext" aria-label="Następne miejsce">▶</button></div>
@@ -128,7 +141,7 @@
       <button class="mbtn small" id="pickDir">Wybierz folder gry</button>
       <p class="dnote" id="dirInfo">Wskaż folder z plikiem index.html. Pobrane mapy i budynki zapiszą się w jego podfolderze „dane” i przy kolejnej jeździe wczytają się z dysku.</p>
     </div>
-    <div class="sndrow"><label class="vol">Głośność<input type="range" id="mVol" min="0" max="100" value="80"></label></div>
+    <div class="sndrow"><label class="vol">Głośność<input type="range" id="mVol" min="0" max="100" value="60"></label></div>
     <button class="mbtn small" id="codesBtn" hidden>⚗ Kody</button>
     <div id="codes" hidden>
       <p class="dnote">Sztuczki – działają do zamknięcia gry.</p>
@@ -142,12 +155,17 @@
         <div class="selrow"><button class="arr" id="helPrev" aria-label="Wyłącz">◀</button><output id="helName"></output><button class="arr" id="helNext" aria-label="Włącz">▶</button></div>
         <p class="dnote"><kbd>K</kbd> przywołuje helikopter, <kbd>F</kbd> wsiada. Mysz obraca (helikopter podąża za kamerą), <kbd>W A S D</kbd> lot względem kamery, <kbd>Spacja</kbd> w górę, <kbd>Shift</kbd> w dół.</p></div>
     </div>
-    <details class="ctrl"><summary>Sterowanie</summary>
-      <p class="keys"><b>Auto:</b> <kbd>W</kbd>/<kbd>S</kbd> gaz, hamulec · <kbd>A</kbd>/<kbd>D</kbd> skręt · <kbd>Spacja</kbd> ręczny · <kbd>R</kbd> powrót na drogę<br>
-      <b>Pieszo:</b> <kbd>W A S D</kbd> ruch · <kbd>Shift</kbd> sprint · <kbd>Spacja</kbd> skok · <kbd>LPM</kbd> cios<br>
-      <b>Łódka:</b> <kbd>W</kbd> gaz / żagle · <kbd>S</kbd> wstecz / luz · <kbd>A</kbd>/<kbd>D</kbd> ster<br>
-      <kbd>F</kbd> wysiądź / wsiądź (każde auto, autobus, tramwaj) · <kbd>G</kbd> przywołaj auto · <kbd>1</kbd>–<kbd>4</kbd>, <kbd>M</kbd> mapa · <kbd>C</kbd> kamera · <kbd>B</kbd> <kbd>U</kbd> <kbd>T</kbd> budynki, drogi, dachy · <kbd>Tab</kbd> zwiń informacje · <kbd>V</kbd> dźwięk · <kbd>H</kbd> pomoc · <kbd>Esc</kbd> menu</p>
-    </details>
+  </div>
+  <div class="kpanel" id="keysPanel" aria-label="Sterowanie" hidden>
+    <h2>Sterowanie</h2>
+    <section><h3>Samochód</h3><table><tr><td><kbd>W</kbd> / <kbd>↑</kbd></td><td>gaz</td></tr><tr><td><kbd>S</kbd> / <kbd>↓</kbd></td><td>hamulec, wsteczny</td></tr><tr><td><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></td><td>skręt</td></tr><tr><td><kbd>Spacja</kbd></td><td>hamulec ręczny</td></tr><tr><td><kbd>R</kbd></td><td>powrót na najbliższą drogę</td></tr></table></section>
+    <section><h3>Pieszo</h3><table><tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / strzałki</td><td>ruch względem kamery</td></tr><tr><td><kbd>Shift</kbd></td><td>bieg (w wodzie szybsze pływanie)</td></tr><tr><td><kbd>Spacja</kbd></td><td>skok</td></tr><tr><td>lewy przycisk myszy</td><td>cios</td></tr></table></section>
+    <section><h3>Łódka</h3><table><tr><td><kbd>W</kbd> / <kbd>↑</kbd></td><td>gaz (żaglówka: żagle wybrane)</td></tr><tr><td><kbd>S</kbd> / <kbd>↓</kbd></td><td>wstecz (żaglówka: żagle luzem)</td></tr><tr><td><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></td><td>ster</td></tr></table></section>
+    <div id="kHeli" hidden><section><h3>Helikopter (kody)</h3><table><tr><td><kbd>K</kbd></td><td>przywołaj helikopter</td></tr><tr><td>mysz</td><td>obrót (helikopter podąża za kamerą)</td></tr><tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>lot względem kamery</td></tr><tr><td><kbd>Spacja</kbd></td><td>w górę</td></tr><tr><td><kbd>Shift</kbd></td><td>w dół</td></tr></table></section></div>
+    <section><h3>Pojazdy</h3><table><tr><td><kbd>F</kbd></td><td>wsiądź / wysiądź: każde auto, łódka, autobus i tramwaj (przy otwartych drzwiach), helikopter</td></tr><tr><td><kbd>G</kbd></td><td>przywołaj swoje auto</td></tr></table></section>
+    <section><h3>Kamera</h3><table><tr><td>mysz</td><td>obrót kamery</td></tr><tr><td>kółko myszy</td><td>odległość kamery</td></tr><tr><td>środkowy przycisk</td><td>reset kamery</td></tr><tr><td><kbd>C</kbd></td><td>tryb kamery: za pojazdem, z oczu, z góry</td></tr><tr><td><kbd>`</kbd> / lewy <kbd>Ctrl</kbd></td><td>pokaż kursor myszy</td></tr></table></section>
+    <section><h3>Mapa i widok</h3><table><tr><td><kbd>1</kbd></td><td>satelita Esri</td></tr><tr><td><kbd>2</kbd></td><td>mapa topograficzna PL (GUGiK)</td></tr><tr><td><kbd>3</kbd></td><td>Esri Streets</td></tr><tr><td><kbd>4</kbd></td><td>ortofotomapa GUGiK</td></tr><tr><td><kbd>M</kbd></td><td>następna mapa</td></tr><tr><td><kbd>B</kbd></td><td>budynki: pokaż / ukryj (kolizje zostają)</td></tr><tr><td><kbd>U</kbd></td><td>drogi 3D: pokaż / ukryj</td></tr><tr><td><kbd>T</kbd></td><td>dachy ze zdjęć lotniczych / zwykłe kolory</td></tr></table></section>
+    <section><h3>Inne</h3><table><tr><td><kbd>Tab</kbd></td><td>zwiń / rozwiń panel informacji</td></tr><tr><td><kbd>V</kbd></td><td>dźwięk wł. / wył.</td></tr><tr><td><kbd>H</kbd></td><td>skrót klawiszy na ekranie</td></tr><tr><td><kbd>Esc</kbd></td><td>menu (w menu: wróć do gry)</td></tr></table></section>
   </div>
 </div>
 
@@ -953,7 +971,7 @@ function filletLine(pts, keep, R) {
 const wayById = new Map(), globalSG = { grid: new Map(), C: 25 }, bridgeSG = new Map();   // bridgeSG: bridge segments only
 const nodeUse = new Map();     // node -> carriageway uses (junctions, rounded corners, lane tapers)
 const nodeLinks = new Map();   // node -> all highway uses (ramp heights flow along these)
-const nodeEnds = new Map(), nodeAll = new Map();   // way-end counts and total uses per node (dead ends)
+const nodeEnds = new Map(), nodeAll = new Map(), tunnelEnds = new Map();   // tunnelEnds: node -> tunnel roads ending there   // way-end counts and total uses per node (dead ends)
 function registerWays(data) {
   for (let n = 0; n < data.elements.length; n++) {
     const el = data.elements[n], t = el.tags || {};
@@ -974,6 +992,7 @@ function registerWays(data) {
     }
     if (el.nodes) for (const id of [el.nodes[0], el.nodes[el.nodes.length - 1]]) nodeEnds.set(id, (nodeEnds.get(id) || 0) + 1);
     if (el.nodes) for (const id of el.nodes) nodeAll.set(id, (nodeAll.get(id) || 0) + 1);
+    if (el.nodes && isTunnel(t) && ROAD_WIDTH[t.highway]) for (const id of [el.nodes[0], el.nodes[el.nodes.length - 1]]) { let a = tunnelEnds.get(id); if (!a) tunnelEnds.set(id, a = []); a.push(el); }
     if (!el.nodes || (t.tunnel && t.tunnel !== 'no')) continue;
     el.nodes.forEach((id, k) => {
       let l = nodeLinks.get(id); if (!l) nodeLinks.set(id, l = []); l.push({ el, k });
@@ -1234,8 +1253,25 @@ function finalProfile(el) {
     const aS = bridgeEnd(0), aE = bridgeEnd(el.nodes.length - 1);
     if (isFinite(aS) || isFinite(aE)) p3.forEach((p, i) => { p.y = Math.max(p.y, aS - g * p.d, aE - g * (L - p.d)); if (p.y - p.h > 1.0) bridge[i] = true; });
   }
+  // Into a long (hidden) tunnel the road runs straight in: the terrain model holds the structure over
+  // the portal (Okopowa under Armii Krajowej), and following it the road rose ~3 m into the mouth.
+  if (el.nodes && !isTunnel(el.tags) && !isBridge(el.tags)) for (const k of [0, el.nodes.length - 1]) {
+    if (!(nodeAll.get(el.nodes[k]) > 1) || !tunnelAt(el.nodes[k], el)) continue;
+    const order = k === 0 ? p3.map((_, i) => p3.length - 1 - i) : p3.map((_, i) => i), dEnd = p => k === 0 ? p.d : L - p.d;
+    let prev = null;
+    for (const i of order) {
+      const p = p3[i]; if (dEnd(p) > 60) continue;
+      if (prev) p.y = Math.min(p.y, prev.y + 0.03 * Math.abs(p.d - prev.d));
+      prev = p;
+    }
+  }
   el._final = { p3, bridge, crossings: o.crossings, keep: o.keep };
   return el._final;
+}
+/** Does a long tunnel road (not an open underpass) start or end at node `id` (other than `self`)? */
+function tunnelAt(id, self) {
+  for (const w of tunnelEnds.get(id) || []) if (w !== self && !isUnderpass(w)) return true;
+  return false;
 }
 
 // ---------------------------------------------------------------------------
@@ -1250,15 +1286,17 @@ const wayLength = el => { let L = 0; for (let k = 1; k < el._w.length; k++) L +=
 const isUnderpass = el => isTunnel(el.tags) && wayLength(el) < 80 && underpassOpen(el);
 /**
  * A short tunnel is an open underpass only where the bare-earth terrain shows it: a dip across the road
- * above (> 1.5 m, like a road on an embankment over a passage). Pedestrian passages dug under a street
- * at ground level (e.g. under Podwale Grodzkie at the station) stay hidden and lift nothing.
+ * above almost as deep as the passage is high (a road on an embankment over a passage). A shallower
+ * dip (a sunken square at the stairs, as at Targ Sienny under Wały Jagiellońskie) means a passage dug
+ * under a street at ground level: it stays hidden and lifts nothing, as does one under Podwale Grodzkie
+ * at the station. (With 1.5 m the street there was lifted ~3 m over the passage.)
  */
 function underpassOpen(el) {
   if (el._synthetic) return true;
   if (el._openGen === buildGen) return el._open;
   el._openGen = buildGen;
   let open = false;
-  const P = el._w, C = globalSG.C;
+  const P = el._w, C = globalSG.C, need = (ROAD_WIDTH[el.tags.highway] ? 4.2 : 3.0) - 0.5;   // the clearance it needs, less 0.5 m of lift
   outer: for (let k = 0; k < P.length - 1; k++) {
     const a = P[k], b = P[k + 1], rx = b.x - a.x, rz = b.z - a.z;
     for (let x = Math.floor(Math.min(a.x, b.x) / C); x <= Math.floor(Math.max(a.x, b.x) / C); x++)
@@ -1270,7 +1308,7 @@ function underpassOpen(el) {
           const tt = ((c.x - a.x) * sz - (c.z - a.z) * sx) / den, uu = ((c.x - a.x) * rz - (c.z - a.z) * rx) / den;
           if (tt < 0 || tt > 1 || uu < 0 || uu > 1) continue;
           const ls = Math.hypot(sx, sz) || 1;
-          if (dipAt(a.x + rx * tt, a.z + rz * tt, sx / ls, sz / ls) > 1.5) { open = true; break outer; }
+          if (dipAt(a.x + rx * tt, a.z + rz * tt, sx / ls, sz / ls) > need) { open = true; break outer; }
         }
   }
   el._open = open;
@@ -1312,6 +1350,10 @@ function findCrossings(el, SG) {
           if (isTunnel(ot)) {
             // An underpass below: flat road over it, at least 3 m (paths) / 4.2 m (roads) above its floor.
             if (!isUnderpass(o)) continue;   // long or dug under the street: deep enough not to matter
+            // ...and open under this very road: a dip in the terrain across it almost as deep as the
+            // passage is high. A passage can surface in a sunken square elsewhere along its length and
+            // still be dug under this street (Targ Sienny under Wały Jagiellońskie was lifted 3 m).
+            if (!o._synthetic) { const rl = Math.hypot(rx, rz) || 1; if (dipAt(px, pz, rx / rl, rz / rl) <= (ROAD_WIDTH[ot.highway] ? 4.2 : 3.0) - 0.5) continue; }
             res.push({ x: px, z: pz, upper: true, underpass: true, ground: heightAt(px, pz), halfOther: (roadWidth(ot) || 3) / 2,
               clear: ROAD_WIDTH[ot.highway] ? 4.2 : 3.0 });
             continue;
@@ -1323,11 +1365,29 @@ function findCrossings(el, SG) {
             const dSelf = dipAt(px, pz, rx / lr, rz / lr), dOther = dipAt(px, pz, sx / lsx, sz / lsx);
             upper = dSelf > 1.5 && dSelf > dOther + 1;
           }
-          res.push({ x: px, z: pz, upper, ground: heightAt(px, pz), halfOther: (roadWidth(ot) || 6) / 2 });
+          res.push({ x: px, z: pz, upper, ground: upper ? lowerGround(o, px, pz) : heightAt(px, pz), halfOther: (roadWidth(ot) || 6) / 2 });
         }
       }
   }
   return res;
+}
+/**
+ * Ground of the way passing under a bridge. The terrain model is a surface model in places: under a
+ * viaduct it holds the deck itself (Aleja Armii Krajowej over the cutting at Śródmieście), so the
+ * height right at the crossing would lift the bridge a clearance above its own deck. The lowest ground
+ * along the lower way within 40 m of the crossing is its real level.
+ */
+function lowerGround(o, px, pz) {
+  let g = heightAt(px, pz);
+  const P = o._w;
+  for (let k = 0; k < P.length - 1; k++) {
+    const a = P[k], b = P[k + 1], L = Math.hypot(b.x - a.x, b.z - a.z);
+    for (let t = 0; t <= L; t += 4) {
+      const x = a.x + (b.x - a.x) * t / (L || 1), z = a.z + (b.z - a.z) * t / (L || 1);
+      if (Math.hypot(x - px, z - pz) <= 40) g = Math.min(g, heightAt(x, z));
+    }
+  }
+  return g;
 }
 /** Width at each profile point: tapers over up to 40 m towards the neighbour's width at straight joints. */
 function applyWidthTaper(p3, el, w, nodeUse) {
@@ -1494,18 +1554,23 @@ function addTunnelMouths(el, w, strips, darkBuf, bridgeBuf) {
   const { p3 } = finalProfile(el);
   if (!el.nodes || p3.length < 2) return;
   for (const [k, dir] of [[0, 1], [el.nodes.length - 1, -1]]) {
-    if (!(nodeLinks.get(el.nodes[k]) || []).length) continue;   // no surface road at this end
-    const seq = dir > 0 ? p3 : [...p3].reverse(), y0 = seq[0].y, out = [];
+    const links = nodeLinks.get(el.nodes[k]) || [];
+    if (!links.length) continue;   // no surface road at this end
+    // Level with the end of the surface road it continues (the terrain over the portal is the structure).
+    const u = links.find(q => ROAD_WIDTH[q.el.tags.highway]) || links[0], fp = finalProfile(u.el).p3;
+    const seq = dir > 0 ? p3 : [...p3].reverse(), y0 = (u.k === 0 ? fp[0] : fp[fp.length - 1]).y, out = [];
     for (const p of seq) {
       const d = Math.abs(p.d - seq[0].d);
-      if (d > 40 || (d > 4 && (heightAt(p.x, p.z) - y0 > 1.2 || underBridgeWay(p.x, p.z, 0)))) break;
+      if (d > 40 || (d > 4 && (heightAt(p.x, p.z) - y0 > 4.5 || underBridgeWay(p.x, p.z, 0)))) break;
       out.push({ ...p, y: y0, d });
     }
     if (out.length < 2) continue;
     const kind = surfaceKind(el.tags, false);
     roadStrip(out, w, 0.14, strips[kind], kind);
+    for (let q = 0; q < out.length - 1; q++)   // the terrain (holding the structure over the portal) is cut down to it
+      hashInsert(corridorHash, { ax: out[q].x, az: out[q].z, ay: y0 + 0.14, bx: out[q + 1].x, bz: out[q + 1].z, by: y0 + 0.14, half: w / 2, hs: w / 2 });
     const a = out[out.length - 1], b = out[out.length - 2];
-    addPortal({ x: a.x, z: a.z, y: y0 }, { x: a.x + (a.x - b.x), z: a.z + (a.z - b.z) }, w + 1, { portal: bridgeBuf, dark: darkBuf });
+    addPortal({ x: a.x, z: a.z, y: y0 }, { x: a.x + (a.x - b.x), z: a.z + (a.z - b.z) }, w + 1, { portal: bridgeBuf, dark: darkBuf }, 4.8);
   }
 }
 function overTunnelsOnly(el, crossings) {
@@ -1975,7 +2040,7 @@ function buildingHeight(t) {
   const lv = parseFloat(t['building:levels']);
   if (lv > 0) return lv * 3.1 + 1;
   const b = t.building;
-  if (NO_WINDOWS.has(b)) return 3;
+  if (NO_WINDOWS.has(b) || SMALL_STRUCTURE(t)) return 3;
   if (HOUSES.has(b)) return 6.5;
   if (b === 'church' || b === 'cathedral') return 24;
   if (b === 'industrial' || b === 'warehouse' || b === 'retail') return 8;
@@ -2260,39 +2325,10 @@ async function buildPhotoBuilding(chunk, e) {
   const uvOf = (x, y, z) => { const h = Math.max(0, y - heightAt(x, z)); const [u, v] = toPx(x + lean.kx * h, z + lean.kz * h); return [u / W, 1 - v / H]; };
   // New geometry: roof + walls seen in the photo (photo material), other walls (their facade).
   const kl = Math.hypot(lean.kx, lean.kz), cx0 = e.cx, cz0 = e.cz;
-  // How much of a wall the photo shows: the strip between its foot and its top, in pixels. GUGiK's
-  // photo is nearly vertical, so a 15 m wall is usually a strip of 5–15 px: stretched over the wall it
-  // only gave vertical streaks. The photo goes on a wall only when it shows it at least 48 px tall;
-  // otherwise every wall (both sides) gets the drawn facade, tinted with the wall colour in the strip.
-  const mpp = (() => { const [u0, v0] = toPx(cx0, cz0), [u1, v1] = toPx(cx0 + 10, cz0); return 10 / (Math.hypot(u1 - u0, v1 - v0) || 1); })();
-  const stripPx = kl * e.h / mpp, photoWalls = stripPx >= 48;
-  let wallTint = null;
-  if (!photoWalls && stripPx >= 3) {
-    // Wall colour: photo pixels at a third and two thirds of the height of the walls facing the camera.
-    const R = [], G = [], Bc = [], P = e.pts;
-    for (let i = 0; i < P.length; i++) {
-      const a = P[i], b = P[(i + 1) % P.length], dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz);
-      if (L < 2) continue;
-      let nx = dz / L, nz = -dx / L;
-      if (nx * ((a.x + b.x) / 2 - cx0) + nz * ((a.z + b.z) / 2 - cz0) < 0) { nx = -nx; nz = -nz; }
-      if ((nx * lean.kx + nz * lean.kz) / kl > -0.3) continue;
-      for (let t = 0.5; t < L - 0.5; t += 1) for (const f of [0.33, 0.66]) {
-        const h = e.h * f, x = a.x + dx * t / L + lean.kx * h, z = a.z + dz * t / L + lean.kz * h;
-        const [u, v] = toPx(x, z), o = (Math.round(v) * W + Math.round(u)) * 4;
-        if (u < 0 || v < 0 || u >= W || v >= H) continue;
-        R.push(rgba[o]); G.push(rgba[o + 1]); Bc.push(rgba[o + 2]);
-      }
-    }
-    if (R.length >= 12) {
-      const med = A => { A.sort((p, q) => p - q); return A[A.length >> 1] / 255; };
-      const lin = c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-      const r = lin(med(R)), g = lin(med(G)), b = lin(med(Bc)), l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      // Shadowed walls photograph dark: keep the hue, lift the brightness to a plausible wall.
-      const k = l > 0 ? Math.max(1, 0.35 / l) : 1;
-      wallTint = [Math.min(1.2, r * k), Math.min(1.2, g * k), Math.min(1.2, b * k)];
-      pbStats.tinted = (pbStats.tinted || 0) + 1;
-    }
-  }
+  // Only the roof comes from the photo. The walls keep their OSM colour or palette colour and drawn
+  // facade: GUGiK's photo is nearly vertical, so a wall is a strip of a few pixels in it, mixed with
+  // shadow, pavement, trees and cars, and its colour made the buildings duller as you drove up to them.
+  const photoWalls = false, wallTint = null;
   const groups = new Map();   // material key -> arrays
   const out = key => { let o = groups.get(key); if (!o) groups.set(key, o = { pos: [], nrm: [], uv: [], col: [] }); return o; };
   const saved = [];
@@ -2599,8 +2635,14 @@ function insidePoly(x, z, f) {
   }
   return inside;
 }
+// Small roofed structures (stop shelters, carports, kiosks) are never given a measured height: the
+// nearest GUGiK building is a bigger building next to them (two stop shelters at Hucisko stood ~20 m tall).
+const SMALL_STRUCTURE = t => t.amenity === 'shelter' || ['roof', 'shelter', 'carport', 'kiosk', 'hut', 'shed'].includes(t.building);
+/** Public transport shelters are drawn by the stops (glass, bench, timetable), not as OSM buildings. */
+const isStopShelter = t => t.amenity === 'shelter' && t.shelter_type === 'public_transport';
+const polyArea = f => { let a = 0; for (let i = 0, n = f.length / 2; i < n; i++) { const j = (i + 1) % n; a += f[2 * i] * f[2 * j + 1] - f[2 * j] * f[2 * i + 1]; } return Math.abs(a) / 2; };
 function applyMeasuredHeight(tags, geom, M) {
-  if (!M || parseFloat(tags.height) > 0) return;
+  if (!M || parseFloat(tags.height) > 0 || SMALL_STRUCTURE(tags)) return;
   let cx = 0, cz = 0;
   const pts = geom.map(g => toWorld(g.lat, g.lon));
   for (const p of pts) { cx += p.x; cz += p.z; }
@@ -2613,13 +2655,18 @@ function applyMeasuredHeight(tags, geom, M) {
       const d = Math.hypot(b[0] - cx, b[1] - cz);
       if (d < bd) { bd = d; best = b; }
     }
-  if (best) { tags.height = String(best[2]); tags._measured = true; best._used = true; measuredStats.matched++; }
+  if (best) {
+    // Matched only by distance: a footprint far smaller than the GUGiK building is not that building.
+    if (bd >= 0) { const f = []; for (const p of pts) f.push(p.x, p.z); if (polyArea(f) < 0.3 * polyArea(best[4])) return; }
+    tags.height = String(best[2]); tags._measured = true; best._used = true; measuredStats.matched++;
+  }
 }
 /** OSM building footprints of every loaded area, to tell which GUGiK buildings OSM already has. */
 const osmFootGrid = new Map();
 function registerOsmFootprints(data) {
   for (const el of data.elements) {
     const t = el.tags || {};
+    if (isStopShelter(t)) continue;
     const rings = el.type === 'way' && t.building && el.geometry ? [el.geometry]
       : el.type === 'relation' && t.building ? (el.members || []).filter(m => m.role === 'outer' && m.geometry).map(m => m.geometry) : [];
     for (const g of rings) {
@@ -2662,6 +2709,8 @@ function addMissingBuildings(chunk, M, B) {
     // 40 m, a GUGiK building missing from OSM is taken as gone and not drawn; it is added only where
     // OSM maps nothing around (an unmapped area).
     if (osmBuildingNear(b[0], b[1], 40)) { measuredStats.skipped = (measuredStats.skipped || 0) + 1; continue; }
+    // Tiny footprints (shelters, kiosks) and tall slivers are misreadings, not buildings.
+    const ar = polyArea(b[4]); if (ar < 25 || (b[2] > 8 && ar < 80)) continue;
     b._built = true;
     const pts = [];
     for (let k = 0; k < b[4].length; k += 2) pts.push({ x: b[4][k], z: b[4][k + 1] });
@@ -3353,6 +3402,7 @@ function addPassageInteriors(B, passages, base, mat) {
   }
 }
 function addRingPts(chunk, pts, tags, id, B) {
+  if (isStopShelter(tags)) return false;
   // Landmarks get their own model (and no photo dressing).
   const lm = landmarkFor(tags);
   let passages = [];
@@ -4478,8 +4528,69 @@ function stepCar(dt) {
   return { vF, hand, slip: Math.abs(vL), braking: down && vF > 0.5 };
 }
 
-const tmpSet = new Set();
+const tmpSet = new Set(), sweepSet = new Set();
+/**
+ * A body moving from (ox, oz) to (nx, nz) (radius r, at height y) stops at the first wall it would
+ * cross. The push-out below only sees walls next to the body, so a fast car (or anything with the
+ * speed code) could jump a thin wall within one frame and end up inside a building.
+ * Returns the stopping point and the wall's normal (towards the start), or null.
+ */
+function sweepWalls(ox, oz, nx, nz, y, r) {
+  const dx = nx - ox, dz = nz - oz, L = Math.hypot(dx, dz);
+  if (L < 0.05 || L > 40) return null;   // standing still, or a teleport
+  sweepSet.clear(); hashQuery(wallHash, (ox + nx) / 2, (oz + nz) / 2, L / 2 + r + 0.5, sweepSet);
+  let best = Infinity, hit = null;
+  for (const s of sweepSet) {
+    if (s.top != null && y > s.top - 0.3) continue;
+    const sx = s.bx - s.ax, sz = s.bz - s.az, den = dx * sz - dz * sx;
+    if (Math.abs(den) < 1e-9) continue;
+    const t = ((s.ax - ox) * sz - (s.az - oz) * sx) / den, u = ((s.ax - ox) * dz - (s.az - oz) * dx) / den;
+    if (t >= 0 && t <= 1 && u >= 0 && u <= 1 && t < best) { best = t; hit = s; }
+  }
+  if (!hit) return null;
+  const ex = hit.bx - hit.ax, ez = hit.bz - hit.az, el = Math.hypot(ex, ez) || 1;
+  let mx = -ez / el, mz = ex / el;
+  if ((ox - hit.ax) * mx + (oz - hit.az) * mz < 0) { mx = -mx; mz = -mz; }
+  return { x: ox + dx * best + mx * (r + 0.02), z: oz + dz * best + mz * (r + 0.02), nx: mx, nz: mz };
+}
+/** Solid bodies of vehicles for people: oriented boxes { x, z, h (heading), hl, hw, y0, y1 }. */
+function vehicleBoxes() {
+  const out = [];
+  if (mode !== 'car' && car) out.push({ x: state.x, z: state.z, h: state.heading, hl: 2.4 * CAR_SCALE, hw: 0.92 * CAR_SCALE, y0: state.y, y1: state.y + 1.5 });
+  for (const c of traffic) out.push({ x: c.x, z: c.z, h: c.heading, hl: 2.3 * (c.scale || 1), hw: 0.9 * (c.scale || 1), y0: c.y, y1: c.y + 1.6 });
+  for (const v of railVehicles) for (const rc of v.cars) if (rc.visible && !(rideV === v && mode === 'ride'))
+    out.push({ x: rc.x, z: rc.z, h: rc.heading, hl: rc.len / 2, hw: rc.width / 2, y0: (rc.mesh?.position.y ?? 0), y1: (rc.mesh?.position.y ?? 0) + 3.4 });
+  if (heli.mesh && mode !== 'heli') out.push({ x: heli.x, z: heli.z, h: heli.heading, hl: 3.0, hw: 1.3, y0: heli.y, y1: heli.y + 3 });
+  for (const b of boats) if (b.mesh && !(mode === 'boat' && b === boat)) out.push({ x: b.x, z: b.z, h: b.heading, hl: b.kind === 'ferry' ? 8 : 2.6, hw: b.kind === 'ferry' ? 2.6 : 1.1, y0: b.level - 0.5, y1: b.level + 1.4 });
+  return out;
+}
+/** Pushes a person (radius r, feet at y) out of every vehicle box; returns true if pushed. */
+function pushOutOfVehicles(p, r, boxes) {
+  let hit = false;
+  for (const b of boxes) {
+    if (p.y > b.y1 - 0.2 || p.y + 1.7 < b.y0) continue;   // over the roof or under it
+    const fx = Math.sin(b.h), fz = Math.cos(b.h), dx = p.x - b.x, dz = p.z - b.z;
+    const lz = dx * fx + dz * fz, lx = -dx * fz + dz * fx, ox = b.hw + r - Math.abs(lx), oz = b.hl + r - Math.abs(lz);
+    if (ox <= 0 || oz <= 0) continue;
+    if (ox < oz) { const s = Math.sign(lx) || 1; p.x += -fz * s * ox; p.z += fx * s * ox; }
+    else { const s = Math.sign(lz) || 1; p.x += fx * s * oz; p.z += fz * s * oz; }
+    hit = true;
+  }
+  return hit;
+}
 function collide() {
+  // No jumping through walls between frames (front, middle and back of the body).
+  if (state._px !== undefined) {
+    const fx0 = Math.sin(state._ph), fz0 = Math.cos(state._ph), fx1 = Math.sin(state.heading), fz1 = Math.cos(state.heading);
+    for (const off of [1.55 * CAR_SCALE, 0, -1.6 * CAR_SCALE]) {
+      const ox = state._px + fx0 * off, oz = state._pz + fz0 * off, nx = state.x + fx1 * off, nz = state.z + fz1 * off;
+      const sw = sweepWalls(ox, oz, nx, nz, state.y, 0.92 * CAR_SCALE);
+      if (!sw) continue;
+      state.x += sw.x - nx; state.z += sw.z - nz;
+      const vn = state.vx * sw.nx + state.vz * sw.nz;
+      if (vn < 0) { state.vx -= sw.nx * vn * 1.3; state.vz -= sw.nz * vn * 1.3; if (-vn > 2) { shake = Math.min(1.2, shake + -vn * 0.05); thud(-vn); } }
+    }
+  }
   const fx = Math.sin(state.heading), fz = Math.cos(state.heading);
   let impact = 0;
   for (const off of [1.55 * CAR_SCALE, 0, -1.6 * CAR_SCALE]) {   // three circles along the body
@@ -4545,6 +4656,7 @@ function collide() {
     shake = Math.min(1.2, shake + impact * 0.05);
     thud(impact);
   }
+  state._px = state.x; state._pz = state.z; state._ph = state.heading;
 }
 
 function snapToRoad(x, z, radius) {
@@ -4629,7 +4741,10 @@ function initAudio() {
   if (audio) return;
   try {
     const ctx = new AudioContext();
-    const out = ctx.createGain(); out.gain.value = typeof volume === 'number' ? volume : 0.8; out.connect(ctx.destination);
+    const out = ctx.createGain(); out.gain.value = typeof volume === 'number' ? volume : 1.5;
+    const lim = ctx.createDynamicsCompressor();
+    lim.threshold.value = -6; lim.knee.value = 4; lim.ratio.value = 20; lim.attack.value = 0.003; lim.release.value = 0.2;
+    out.connect(lim); lim.connect(ctx.destination);
     const osc = ctx.createOscillator(); osc.type = 'sawtooth';
     const osc2 = ctx.createOscillator(); osc2.type = 'square';
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
@@ -5194,7 +5309,7 @@ function tunnelsAhead(end, self, maxD, tram) {
         // The ground 20 m into the tunnel must be at least a tunnel height above the track.
         const far = fromStart ? nb._w[Math.min(1, nb._w.length - 1)] : nb._w[Math.max(0, nb._w.length - 2)];
         let ix = far.x - e.x, iz = far.z - e.z; const il = Math.hypot(ix, iz) || 1;
-        out.push({ floor: heightAt(e.x + ix / il * 20, e.z + iz / il * 20) - (tram ? 5.5 : 7.5), dist: acc });
+        out.push({ floor: heightAt(e.x + ix / il * 20, e.z + iz / il * 20) - (tram ? 5.6 : 6.6), dist: acc });
       } else if (depth < 4 && !isBridge(nb.tags)) {
         const L = wayLength(nb);
         if (acc + L < maxD) queue.push({ end: fromStart ? nb._w[nb._w.length - 1] : nb._w[0], from: nb, acc: acc + L, depth: depth + 1 });
@@ -5397,7 +5512,7 @@ function buildRail(w, buf) {
     // Tunnel portal where the track goes under the ground.
     for (const [k, inner] of [[a, a - 1], [b, b + 1]]) {
       if (inner < 0 || inner >= p3.length || !hidden[inner]) continue;
-      addPortal(p3[k], p3[inner], tram ? 3.6 : 5.2, buf);
+      addPortal(p3[k], p3[inner], tram ? 3.6 : 5.2, buf, tram ? 4.6 : 5.6);
     }
     a = b + 1;
   }
@@ -5406,20 +5521,26 @@ function buildRail(w, buf) {
   if (isRailTunnel(t)) for (const [k, kk] of [[0, 1], [p3.length - 1, p3.length - 2]]) {
     const nb = railNeighbours(w._w[k === 0 ? 0 : w._w.length - 1], w);
     if (!nb.length || nb.every(o => isRailTunnel(o.tags)) || !p3[kk]) continue;
-    if (!nb.some(o => extraBuilt.has(o.id))) addPortal(p3[k], p3[kk], tram ? 3.6 : 5.2, buf);
+    if (!nb.some(o => extraBuilt.has(o.id))) addPortal(p3[k], p3[kk], tram ? 3.6 : 5.2, buf, tram ? 4.6 : 5.6);
   }
 }
 /** Portal wall across the track at p (the tunnel lies towards q): pillars, lintel, dark opening. */
-function addPortal(p, q, openW, buf) {
+/**
+ * Tunnel mouth: a frame round an opening H high (SKM/PKP 5.6 m with the overhead wire, tram 4.6 m,
+ * road 4.8 m). The frame reaches up to the ground over the tunnel and no higher, so it never stands
+ * above the street on top; where the ground is lower than the opening it just closes the opening.
+ */
+function addPortal(p, q, openW, buf, H = 5.6) {
   let ux = q.x - p.x, uz = q.z - p.z; const l = Math.hypot(ux, uz) || 1; ux /= l; uz /= l;
-  const vx = -uz, vz = ux, ground = Math.max(heightAt(p.x, p.z), p.y + 7.5), y0 = p.y - 0.3, H = 6.2;
+  const y0 = p.y - 0.3, over = heightAt(p.x + ux * 3, p.z + uz * 3);
+  const vx = -uz, vz = ux, ground = Math.max(y0 + H + 0.4, over - 0.5);
   const pw = 1.5, half = openW / 2;
   for (const s of [-1, 1]) {
     const cx = p.x + vx * s * (half + pw / 2), cz = p.z + vz * s * (half + pw / 2);
-    const c = pushBox(buf.portal, cx, cz, y0, ground + 0.5, pw, 0.8, ux, uz);
+    const c = pushBox(buf.portal, cx, cz, y0, ground, pw, 0.8, ux, uz);
     for (let e = 0; e < 4; e++) hashInsert(wallHash, { ax: c[e].x, az: c[e].z, bx: c[(e + 1) % 4].x, bz: c[(e + 1) % 4].z, top: ground });
   }
-  pushBox(buf.portal, p.x, p.z, y0 + H, ground + 0.5, openW + 2 * pw, 0.8, ux, uz);
+  pushBox(buf.portal, p.x, p.z, y0 + H, ground, openW + 2 * pw, 0.8, ux, uz);
   // Dark inside, a few metres in.
   const ix = p.x + ux * 3, iz = p.z + uz * 3;
   const A = { x: ix + vx * half, z: iz + vz * half }, B = { x: ix - vx * half, z: iz - vz * half };
@@ -6865,12 +6986,16 @@ function stepWalker(dt) {
     let nx = w.x + w.vx * dt, nz = w.z + w.vz * dt;
     const g = groundUnder(nx, nz, w.y + 1.2);
     if (!w.swim && g.g - w.y > 0.6 && g.depth < 0.9) { nx = w.x; nz = w.z; }   // a step higher than 60 cm is a wall
+    const sw = sweepWalls(w.x, w.z, nx, nz, w.y, 0.35); if (sw) { nx = sw.x; nz = sw.z; }
     tmpSet.clear(); hashQuery(wallHash, nx, nz, 1.0, tmpSet);
     for (const s of tmpSet) {
       if (s.top != null && w.y > s.top - 0.3) continue;
       const q = closestOnSeg(nx, nz, s); const dx = nx - q.x, dz = nz - q.z, d = Math.hypot(dx, dz);
       if (d < 0.35 && d > 1e-6) { nx += dx / d * (0.35 - d); nz += dz / d * (0.35 - d); }
     }
+    // Vehicles are solid (boxes of their bodies, not just the circles that knock people over).
+    const pos = { x: nx, z: nz, y: w.y };
+    if (pushOutOfVehicles(pos, 0.3, vehicleBoxes())) { nx = pos.x; nz = pos.z; }
     w.x = nx; w.z = nz;
     // Waist-deep or more: swim with the body just under the surface (hysteresis as in Jesion).
     const g2 = groundUnder(w.x, w.z, w.y + 1.2);
@@ -7498,8 +7623,25 @@ function bindSelector(sel, prev, next, out) {
 }
 bindSelector(placeSel, 'plPrev', 'plNext', 'plName');
 const showLayer = bindSelector(layerSel, 'lyPrev', 'lyNext', 'lyName');
-let volume = 0.8;
-document.getElementById('mVol').addEventListener('input', e => { volume = e.target.value / 100; if (audio) audio.out.gain.value = volume; });
+// Slider 0–100 → master gain 0–3 (before, 100 was gain 1 and still quiet); a limiter keeps the
+// loud end from clipping.
+const VOL_MAX = 3, volFromSlider = v => v / 100 * VOL_MAX;
+let volume = volFromSlider(+document.getElementById('mVol').value);
+document.getElementById('mVol').addEventListener('input', e => { volume = volFromSlider(+e.target.value); if (audio) audio.out.gain.value = volume; });
+/** The key list beside the title card, on its right; its top never above the card's top. */
+function positionKeys() {
+  const p = document.getElementById('keysPanel'); if (p.hidden) return;
+  const m = document.querySelector('#start .mpanel');
+  const left = m.offsetLeft + m.offsetWidth + 18;
+  p.style.left = left + 'px'; p.style.top = m.offsetTop + 'px';
+  p.style.width = Math.max(240, Math.min(460, startEl.clientWidth - left - 12)) + 'px';
+}
+addEventListener('resize', positionKeys);
+new ResizeObserver(positionKeys).observe(document.querySelector('#start .mpanel'));   // the card grows (codes section, in-game buttons)
+document.getElementById('keysBtn').addEventListener('click', e => {
+  const p = document.getElementById('keysPanel'); p.hidden = !p.hidden; positionKeys();
+  e.currentTarget.textContent = p.hidden ? '⌨ Sterowanie' : '⌨ Ukryj sterowanie'; e.currentTarget.setAttribute('aria-expanded', String(!p.hidden));
+});
 const startEl = document.getElementById('start');
 let paused = true, started = false, stopTimer = 0, pbTimer = 0;
 const dirInfo = document.getElementById('dirInfo');
@@ -7569,7 +7711,7 @@ function openMenu() {
   layerSel.value = String(SOURCES.indexOf(source)); showLayer();
   document.getElementById('resume').style.display = '';
   document.getElementById('go').textContent = 'Jedź od wybranego miejsca';
-  startEl.style.display = 'flex'; document.body.classList.add('inmenu');
+  startEl.style.display = 'flex'; document.body.classList.add('inmenu'); positionKeys();
 }
 // Free cursor: ` switches it on and off, left Ctrl shows it while held. The camera stops following
 // the mouse meanwhile; a click on the picture (or ` again) takes the mouse back.
@@ -7600,7 +7742,7 @@ addEventListener('keydown', e => {
     case 'KeyF': toggleVehicle(); break;
     case 'KeyG': callCar(); break;
     case 'KeyK': callHeli(); break;
-    case 'Tab': document.getElementById('status').classList.toggle('collapsed'); break;
+    case 'Tab': document.body.classList.toggle('infoHidden', document.getElementById('status').classList.toggle('collapsed')); break;
     case 'KeyR': if (mode !== 'car') break; if (!snapToRoad(state.x, state.z, 300)) toast('Brak drogi w pobliżu', 1500); camInit = true; break;
     case 'KeyV': soundOn = !soundOn; toast(soundOn ? 'Dźwięk: wł.' : 'Dźwięk: wył.', 1200); break;
     case 'KeyH': { const h = document.getElementById('help'); h.style.display = h.style.display === 'block' ? 'none' : 'block'; break; }
@@ -7629,7 +7771,7 @@ addEventListener('keydown', e => {
   if (e.code === 'Space' && codeBuf.length === CODE.length && codeBuf.every((c, i) => c === CODE[i])) {
     e.preventDefault(); e.stopImmediatePropagation(); codeBuf = [];
     if (document.activeElement) document.activeElement.blur();   // the final Space must not press the focused button
-    document.getElementById('codesBtn').hidden = false; document.getElementById('codes').hidden = false;
+    document.getElementById('codesBtn').hidden = false; document.getElementById('codes').hidden = false; document.getElementById('kHeli').hidden = false;
     soundEvent('linechange', camera.position.x, camera.position.y, camera.position.z);
     toast('Odblokowano kody', 2500);
   }
@@ -7714,6 +7856,8 @@ function stepHeli(dt) {
   // Buildings and other walls taller than the helicopter stop it.
   const blocked = hashQuery(wallHash, nx, nz, 4, null).some(sg => sg.top != null && sg.top > ny + 0.3 && (() => { const q = closestOnSeg(nx, nz, sg); return Math.hypot(q.x - nx, q.z - nz) < 3.2; })());
   if (blocked) { nx = heli.x; nz = heli.z; heli.vx *= -0.2; heli.vz *= -0.2; }
+  else { const sw = sweepWalls(heli.x, heli.z, nx, nz, ny, 3.2); if (sw) { nx = sw.x; nz = sw.z; heli.vx *= -0.2; heli.vz *= -0.2; } }
+  { const pos = { x: nx, z: nz, y: ny }; if (pushOutOfVehicles(pos, 2.5, vehicleBoxes())) { nx = pos.x; nz = pos.z; } }
   const g = heliGround(nx, nz, ny);
   if (ny < g) { ny = g; heli.vy = Math.max(0, heli.vy); }
   heli.x = nx; heli.z = nz; heli.y = ny;
