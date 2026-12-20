@@ -16,11 +16,16 @@
   #status b { color:var(--accent); }
   #status.collapsed > * { display:none; }
   #status.collapsed::after { content:'Tab – informacje'; font-size:12px; opacity:.75; }
-  /* Tab hides the map credits too; the sources stay named in small print under the Tab note (their terms require it). */
-  body.infoHidden #attr { display:none; }
-  body.infoHidden #status.collapsed::after { content:'Tab – informacje\A© Esri, GUGiK, OpenStreetMap, Mapterhorn'; white-space:pre; line-height:1.4; }
+  #status .tabTip { font-size:12px; opacity:.75; margin-bottom:2px; }
+  /* Tab shortens the map credits to one line in the same corner (the sources' terms require naming them). */
+  #attr .short { display:none; }
+  body.infoHidden #attr .full { display:none; }
+  body.infoHidden #attr .short { display:inline; }
   #mini { top:12px; right:12px; padding:6px; }
   #mini canvas { display:block; border-radius:6px; }
+  /* M: the minimap over the whole screen (the wheel zooms it). */
+  #mini.big { top:12px; right:12px; bottom:12px; left:12px; z-index:6; }
+  #mini.big canvas { width:100%; height:100%; }
   #speed { right:12px; bottom:12px; text-align:right; min-width:150px; }
   #speed .v { font-size:44px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
   #speed .u { opacity:.7; }
@@ -77,7 +82,7 @@
 <body class="inmenu">
 <canvas id="gl"></canvas>
 
-<div id="status" class="panel"><div id="stText">Ładowanie…</div>
+<div id="status" class="panel"><div class="tabTip">Tab – zwiń</div><div id="stText">Ładowanie…</div>
   <div class="prog"><span>Mapa</span><div class="bar"><i id="pbMap"></i></div><span id="pcMap">0%</span></div>
   <div class="prog"><span>Budynki</span><div class="bar"><i id="pbOsm"></i></div><span id="pcOsm">0%</span></div></div>
 <div id="mini" class="panel"><canvas id="minimap" width="200" height="200"></canvas></div>
@@ -88,7 +93,7 @@
 <div id="help" class="panel">
   <kbd>W</kbd>/<kbd>↑</kbd> gaz · <kbd>S</kbd>/<kbd>↓</kbd> hamulec/wsteczny · <kbd>A</kbd><kbd>D</kbd> skręt · <kbd>Spacja</kbd> ręczny<br>
   <kbd>1</kbd> satelita Esri · <kbd>2</kbd> topo PL (GUGiK) · <kbd>3</kbd> Esri Streets · <kbd>4</kbd> ortofotomapa GUGiK<br>
-  <kbd>M</kbd> następna mapa · <kbd>B</kbd> budynki on/off · <kbd>U</kbd> drogi 3D on/off · <kbd>T</kbd> dachy ze zdjęć on/off · <kbd>C</kbd> kamera · mysz: obrót kamery (kółko: odległość, środkowy przycisk: reset) · <kbd>F</kbd> wysiądź / wsiądź (każde auto, łódka, autobus i tramwaj przy otwartych drzwiach) · <kbd>G</kbd> przywołaj auto · pieszo <kbd>Shift</kbd> bieg, <kbd>Spacja</kbd> skok · pieszo <kbd>LPM</kbd> cios · <kbd>Tab</kbd> zwiń informacje · <kbd>R</kbd> powrót na drogę · <kbd>V</kbd> dźwięk · <kbd>`</kbd> / lewy <kbd>Ctrl</kbd> kursor · <kbd>Esc</kbd> menu · <kbd>H</kbd> pomoc
+  <kbd>M</kbd> mapa na cały ekran · <kbd>B</kbd> budynki on/off · <kbd>U</kbd> drogi 3D on/off · <kbd>T</kbd> dachy ze zdjęć on/off · <kbd>C</kbd> kamera · mysz: obrót kamery (kółko: odległość, środkowy przycisk: reset) · <kbd>F</kbd> wysiądź / wsiądź (każde auto, łódka, autobus i tramwaj przy otwartych drzwiach) · <kbd>G</kbd> przywołaj auto · pieszo <kbd>Shift</kbd> bieg, <kbd>Spacja</kbd> skok · pieszo <kbd>LPM</kbd> cios · <kbd>Tab</kbd> zwiń informacje · <kbd>R</kbd> powrót na drogę · <kbd>V</kbd> dźwięk · <kbd>`</kbd> / lewy <kbd>Ctrl</kbd> kursor · <kbd>Esc</kbd> menu · <kbd>H</kbd> pomoc
 </div>
 
 <div id="start">
@@ -164,7 +169,7 @@
     <div id="kHeli" hidden><section><h3>Helikopter (kody)</h3><table><tr><td><kbd>K</kbd></td><td>przywołaj helikopter</td></tr><tr><td>mysz</td><td>obrót (helikopter podąża za kamerą)</td></tr><tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>lot względem kamery</td></tr><tr><td><kbd>Spacja</kbd></td><td>w górę</td></tr><tr><td><kbd>Shift</kbd></td><td>w dół</td></tr></table></section></div>
     <section><h3>Pojazdy</h3><table><tr><td><kbd>F</kbd></td><td>wsiądź / wysiądź: każde auto, łódka, autobus i tramwaj (przy otwartych drzwiach), helikopter</td></tr><tr><td><kbd>G</kbd></td><td>przywołaj swoje auto</td></tr></table></section>
     <section><h3>Kamera</h3><table><tr><td>mysz</td><td>obrót kamery</td></tr><tr><td>kółko myszy</td><td>odległość kamery</td></tr><tr><td>środkowy przycisk</td><td>reset kamery</td></tr><tr><td><kbd>C</kbd></td><td>tryb kamery: za pojazdem, z oczu, z góry</td></tr><tr><td><kbd>`</kbd> / lewy <kbd>Ctrl</kbd></td><td>pokaż kursor myszy</td></tr></table></section>
-    <section><h3>Mapa i widok</h3><table><tr><td><kbd>1</kbd></td><td>satelita Esri</td></tr><tr><td><kbd>2</kbd></td><td>mapa topograficzna PL (GUGiK)</td></tr><tr><td><kbd>3</kbd></td><td>Esri Streets</td></tr><tr><td><kbd>4</kbd></td><td>ortofotomapa GUGiK</td></tr><tr><td><kbd>M</kbd></td><td>następna mapa</td></tr><tr><td><kbd>B</kbd></td><td>budynki: pokaż / ukryj (kolizje zostają)</td></tr><tr><td><kbd>U</kbd></td><td>drogi 3D: pokaż / ukryj</td></tr><tr><td><kbd>T</kbd></td><td>dachy ze zdjęć lotniczych / zwykłe kolory</td></tr></table></section>
+    <section><h3>Mapa i widok</h3><table><tr><td><kbd>1</kbd></td><td>satelita Esri</td></tr><tr><td><kbd>2</kbd></td><td>mapa topograficzna PL (GUGiK)</td></tr><tr><td><kbd>3</kbd></td><td>Esri Streets</td></tr><tr><td><kbd>4</kbd></td><td>ortofotomapa GUGiK</td></tr><tr><td><kbd>M</kbd></td><td>mapa na cały ekran (kółko myszy: przybliż / oddal)</td></tr><tr><td><kbd>B</kbd></td><td>budynki: pokaż / ukryj (kolizje zostają)</td></tr><tr><td><kbd>U</kbd></td><td>drogi 3D: pokaż / ukryj</td></tr><tr><td><kbd>T</kbd></td><td>dachy ze zdjęć lotniczych / zwykłe kolory</td></tr></table></section>
     <section><h3>Inne</h3><table><tr><td><kbd>Tab</kbd></td><td>zwiń / rozwiń panel informacji</td></tr><tr><td><kbd>V</kbd></td><td>dźwięk wł. / wył.</td></tr><tr><td><kbd>H</kbd></td><td>skrót klawiszy na ekranie</td></tr><tr><td><kbd>Esc</kbd></td><td>menu (w menu: wróć do gry)</td></tr></table></section>
   </div>
 </div>
@@ -380,23 +385,30 @@ function despike(h, w, thr = 0.75) {
   return fixed;
 }
 
+/** fetch() that gives up after ms: a stalled connection must not hold an area's build forever. */
+async function fetchT(url, ms = 20000, opts = {}) {
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), ms);
+  try { return await fetch(url, { ...opts, signal: ctrl.signal }); } finally { clearTimeout(timer); }
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 async function fetchTerrain(z, x, y) {
+  let netFail = false;
   for (const src of TERRAIN_SOURCES) {
     const parts = ['teren', src.id, String(z)], name = `${x}_${y}.${src.ext}`;
     let blob = await readData(parts, name);
     if (blob) terrainStats.disk++;
     else {
       try {
-        const r = await fetch(src.url(z, x, y));
+        const r = await fetchT(src.url(z, x, y));
         if (!r.ok) continue;
         blob = await r.blob();
         if (!blob.type.startsWith('image/')) continue;
         terrainStats.net++;
         writeData(parts, name, blob);
-      } catch (e) { continue; }
+      } catch (e) { netFail = true; continue; }
     }
     try {
-      const { w, d, bgr } = await decodePixels(blob, 'image/' + src.ext);
+      const { w, d, bgr } = await withTimeout(decodePixels(blob, 'image/' + src.ext), 15000);
       const h = new Float32Array(w * w), R = bgr ? 2 : 0, B = bgr ? 0 : 2;
       for (let i = 0; i < w * w; i++) h[i] = d[i * 4 + R] * 256 + d[i * 4 + 1] + d[i * 4 + B] / 256 - 32768;
       // Canvas readback can carry anti-fingerprinting noise (fine threshold); ImageDecoder data is exact,
@@ -406,13 +418,16 @@ async function fetchTerrain(z, x, y) {
     } catch (e) { continue; }
   }
   terrainStats.failed++;
-  return null;
+  return netFail ? undefined : null;   // undefined: offline or timed out, asked again later
 }
 function terrainTile(z, x, y) {
   const k = `${z}/${x}/${y}`;
   let p = terrainPending.get(k);
   if (!p) {
-    p = fetchTerrain(z, x, y).then(g => { terrainTiles.set(k, g || { w: 1, h: new Float32Array([0]) }); });
+    p = fetchTerrain(z, x, y).then(g => {
+      if (g === undefined) { terrainPending.delete(k); return; }   // not loaded now: the coarse grid stands in
+      terrainTiles.set(k, g || { w: 1, h: new Float32Array([0]) });
+    });
     terrainPending.set(k, p);
   }
   return p;
@@ -457,7 +472,7 @@ async function loadTileBlob(src, z, x, y) {
   let blob = await readData(parts, name);
   if (blob) stats.tilesDisk++;
   else {
-    const r = await fetch(src.url(z, x, y));
+    const r = await fetchT(src.url(z, x, y));
     if (!r.ok) throw new Error('HTTP ' + r.status);
     blob = await r.blob();
     if (!blob.type.startsWith('image/')) throw new Error('not an image: ' + blob.type);
@@ -646,7 +661,10 @@ function setSource(i) {
   toast(activeSource().name, 1800);
 }
 function updateAttribution() {
-  document.getElementById('attr').textContent = activeSource().attr + ' · ' + OSM_ATTR;
+  const el = document.getElementById('attr'); el.textContent = '';
+  const span = (cls, t) => { const e = document.createElement('span'); e.className = cls; e.textContent = t; el.appendChild(e); };
+  span('full', activeSource().attr + ' · ' + OSM_ATTR);
+  span('short', '© Esri, GUGiK, OpenStreetMap, Mapterhorn');
 }
 
 // ---------------------------------------------------------------------------
@@ -662,9 +680,12 @@ const OVERPASS = [
 ];
 let ovIdx = 0;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+let ovRR = 0;
 async function overpass(q) {
+  // Requests running side by side start at different servers (each server limits requests per user).
+  let idx = ovIdx + (ovRR++ % 2);
   for (let attempt = 0; attempt < 8; attempt++) {
-    const url = OVERPASS[ovIdx % OVERPASS.length];
+    const url = OVERPASS[idx % OVERPASS.length];
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 90000);
     try {
@@ -673,11 +694,13 @@ async function overpass(q) {
       if (r.ok) {
         const j = await r.json();
         clearTimeout(timer);
+        ovIdx = idx % OVERPASS.length;
         return j;
       }
     } catch (e) { /* timeout, network error or non-JSON reply: try next endpoint */ }
     clearTimeout(timer);
-    ovIdx++;
+    if (idx === ovIdx) ovIdx++;
+    idx++;
     await sleep(800 * (attempt + 1));
   }
   throw new Error('Overpass API niedostępne');
@@ -1265,8 +1288,55 @@ function finalProfile(el) {
       prev = p;
     }
   }
+  if (!isTunnel(el.tags) && el.tags.highway !== 'steps') fillDips(el, p3, bridge, o.crossings);
   el._final = { p3, bridge, crossings: o.crossings, keep: o.keep };
   return el._final;
+}
+/**
+ * Short, steep dips in the final height line are filled with a straight line between their rims.
+ * Next to a viaduct the terrain model falls into the cutting the viaduct spans, so the road followed
+ * the ground 2 m down in ~8 m and then climbed the 6% ramp up to the deck (Podwale Grodzkie at 3 Maja).
+ * Roads do not do that: only dips narrower than 60 m and steeper than 8% somewhere are filled, so
+ * designed sags (a street under a railway bridge) stay. The ends of a way are never moved (its
+ * neighbours meet it there), nor a dip at a junction with another carriageway or under a crossing
+ * where this way runs below. Paths only next to a bridge (a pavement beside a viaduct ramp).
+ */
+function fillDips(el, p3, bridge, crossings) {
+  const n = p3.length; if (n < 3) return;
+  const S = 60, TOL = 0.3, G = 0.08, isPath = !ROAD_WIDTH[el.tags.highway];
+  const y = p3.map(p => p.y), mL = new Array(n), mR = new Array(n);
+  for (let i = 0; i < n; i++) { let m = -Infinity; for (let j = i; j >= 0 && p3[i].d - p3[j].d <= S; j--) m = Math.max(m, y[j]); mL[i] = m; }
+  for (let i = n - 1; i >= 0; i--) { let m = -Infinity; for (let j = i; j < n && p3[j].d - p3[i].d <= S; j++) m = Math.max(m, y[j]); mR[i] = m; }
+  // Points where another carriageway joins (inner nodes only; the ends are kept anyway).
+  const joints = [];
+  if (el.nodes) for (let k = 1; k < el.nodes.length - 1; k++) {
+    if (!(nodeUse.get(el.nodes[k]) || []).some(u => u.el !== el)) continue;
+    const P = el._w[k]; let bi = 0, bd = Infinity;
+    p3.forEach((q, i) => { const d = Math.hypot(q.x - P.x, q.z - P.z); if (d < bd) { bd = d; bi = i; } });
+    joints.push(bi);
+  }
+  const below = (crossings || []).filter(c => !c.upper);
+  for (let i = 1; i < n - 1;) {
+    if (Math.min(mL[i], mR[i]) - y[i] <= TOL) { i++; continue; }
+    let j = i; while (j < n - 1 && Math.min(mL[j], mR[j]) - y[j] > TOL) j++;
+    let A = i - 1, B = j;   // rims: the last points outside the dip on either side...
+    // ...moved up onto the top of each rim (a rim point can sit just below the lower rim's height)
+    while (A > 0 && y[A - 1] > y[A] + 0.005 && p3[B].d - p3[A - 1].d <= S) A--;
+    while (B < n - 1 && y[B + 1] > y[B] + 0.005 && p3[B + 1].d - p3[A].d <= S) B++;
+    i = j;
+    if (p3[B].d - p3[A].d > S) continue;
+    let steep = 0;
+    for (let k = A; k < B; k++) steep = Math.max(steep, Math.abs(y[k + 1] - y[k]) / Math.max(0.5, p3[k + 1].d - p3[k].d));
+    if (steep <= G) continue;
+    if (isPath && !bridge.slice(A, B + 1).some(Boolean)) continue;
+    const line = k => y[A] + (y[B] - y[A]) * (p3[k].d - p3[A].d) / ((p3[B].d - p3[A].d) || 1);
+    if (joints.some(k => k > A && k < B && line(k) - y[k] > TOL)) continue;
+    if (below.some(c => { for (let k = A; k <= B; k++) if (Math.hypot(p3[k].x - c.x, p3[k].z - c.z) < 12) return true; return false; })) continue;
+    for (let k = A + 1; k < B; k++) {
+      const v = line(k);
+      if (v > p3[k].y) { p3[k].y = v; if (v - p3[k].h > 1.0) bridge[k] = true; }
+    }
+  }
 }
 /** Does a long tunnel road (not an open underpass) start or end at node `id` (other than `self`)? */
 function tunnelAt(id, self) {
@@ -1670,6 +1740,7 @@ function insertSurfTri(a, b, c) {
   const x0 = Math.floor(Math.min(a.x, b.x, c.x) / CELL), x1 = Math.floor(Math.max(a.x, b.x, c.x) / CELL);
   const z0 = Math.floor(Math.min(a.z, b.z, c.z) / CELL), z1 = Math.floor(Math.max(a.z, b.z, c.z) / CELL);
   for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) { const k = cellKey(cx, cz); let l = surfTris.get(k); if (!l) surfTris.set(k, l = []); l.push(t); }
+  if (buildOwner) (buildOwner.tris ||= []).push(t);
 }
 function surfTriAt(x, z) {
   let best = null;
@@ -1784,7 +1855,7 @@ function junctionPatch(c, arms, buf, curbPos, curbIdx, kind) {
 }
 
 let buildingsVisible = true;
-let activeLoads = 0;
+let activeLoads = 0, netLoads = 0;   // netLoads: of them, downloads from Overpass
 
 const DRIVABLE = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential',
   'motorway_link', 'trunk_link', 'primary_link', 'secondary_link', 'tertiary_link', 'living_street', 'service']);
@@ -1792,7 +1863,10 @@ const WALL_COLORS = [0xd9c7a3, 0xe3d3b5, 0xc9a27e, 0xb8b2a6, 0xd6d0c4, 0xc7b79a,
 const OLD_TOWN_COLORS = [0xd8a65c, 0xc96f4a, 0x8fa9b5, 0xe2c870, 0xb9584a, 0x9bb38a, 0xe6d4b0];
 
 const cellKey = (cx, cz) => cx * 73856093 ^ cz * 19349663;
-let hashLog = null;   // while set, inserts are recorded (so a rebuilt track can take its own out again)
+let hashLog = null;
+// The area whose build is running right now (set again after every await of an area's build):
+// segments and surface triangles it inserts are recorded on it, so unloading the area takes them out.
+let buildOwner = null;   // while set, inserts are recorded (so a rebuilt track can take its own out again)
 function hashInsert(hash, seg) {
   const x0 = Math.floor(Math.min(seg.ax, seg.bx) / CELL), x1 = Math.floor(Math.max(seg.ax, seg.bx) / CELL);
   const z0 = Math.floor(Math.min(seg.az, seg.bz) / CELL), z1 = Math.floor(Math.max(seg.az, seg.bz) / CELL);
@@ -1800,6 +1874,7 @@ function hashInsert(hash, seg) {
     const k = cellKey(cx, cz); let a = hash.get(k); if (!a) hash.set(k, a = []); a.push(seg);
   }
   if (hashLog) hashLog.push([hash, seg]);
+  else if (buildOwner) (buildOwner.segs ||= []).push([hash, seg]);
 }
 function hashRemove(hash, seg) {
   const x0 = Math.floor(Math.min(seg.ax, seg.bx) / CELL), x1 = Math.floor(Math.max(seg.ax, seg.bx) / CELL);
@@ -2149,7 +2224,7 @@ function buildingMeshes(B) {
 // painted. Without the photo, OSM tags decide (marked / signalised crossings only).
 // ---------------------------------------------------------------------------
 const zebraQueue = [], zebraStats = { checked: 0, placed: 0 };
-let zebraBusy = false;
+let zebraBusy = false, zebraCur = null;
 function queueZebras(chunk) { if (chunk.zebraCands?.length) { zebraQueue.push(chunk); pumpZebras(); } }
 async function pumpZebras() {
   if (zebraBusy) return;
@@ -2157,8 +2232,9 @@ async function pumpZebras() {
   while (zebraQueue.length) {
     const d = c => Math.hypot((c.i + 0.5) * CHUNK - view.x, (c.j + 0.5) * CHUNK - view.z);
     zebraQueue.sort((a, b) => d(a) - d(b));
-    const chunk = zebraQueue.shift();
+    const chunk = zebraQueue.shift(); zebraCur = chunk;
     try { await buildZebras(chunk); } catch (e) { console.warn('zebras', e); }
+    zebraCur = null;
   }
   zebraBusy = false;
 }
@@ -2451,7 +2527,7 @@ async function buildZebras(chunk) {
 // visible from above, so walls keep the generated texture.
 // ---------------------------------------------------------------------------
 const areaQueue = [];
-let areaBusy = false, roofImagery = true;
+let areaBusy = false, areaCur = null, roofImagery = true;
 const AREA_TEX = 1024;   // px per area photo (~0.4 m/px for a 400 m area)
 
 function queueAreaImagery(chunk) { areaQueue.push(chunk); pumpAreas(); }
@@ -2462,8 +2538,9 @@ async function pumpAreas() {
     // Nearest area first.
     const d = c => Math.hypot((c.i + 0.5) * CHUNK - view.x, (c.j + 0.5) * CHUNK - view.z);
     areaQueue.sort((a, b) => d(a) - d(b));
-    const chunk = areaQueue.shift();
+    const chunk = areaQueue.shift(); areaCur = chunk;
     try { await applyAreaImagery(chunk); } catch (e) { console.warn('area imagery', e); }
+    areaCur = null;
   }
   areaBusy = false;
 }
@@ -2662,13 +2739,14 @@ function applyMeasuredHeight(tags, geom, M) {
   }
 }
 /** OSM building footprints of every loaded area, to tell which GUGiK buildings OSM already has. */
-const osmFootGrid = new Map();
+const osmFootGrid = new Map(), footReg = new Set();   // footReg: outlines already in the grid (an area's data is read again after unloading)
 function registerOsmFootprints(data) {
   for (const el of data.elements) {
     const t = el.tags || {};
     if (isStopShelter(t)) continue;
     const rings = el.type === 'way' && t.building && el.geometry ? [el.geometry]
       : el.type === 'relation' && t.building ? (el.members || []).filter(m => m.role === 'outer' && m.geometry).map(m => m.geometry) : [];
+    rings.forEach((g, n) => { const id = el.type[0] + el.id + ':' + n; if (footReg.has(id)) g._reg = true; else footReg.add(id); });
     for (const g of rings) {
       if (g._reg) continue; g._reg = true;
       const f = []; for (const q of g) { const p = toWorld(q.lat, q.lon); f.push(p.x, p.z); }
@@ -3549,7 +3627,8 @@ async function fetchChunk(i, j) {
       try { data = JSON.parse(await cached.text()); stats.osmDisk++; } catch (e) { data = null; }  // damaged file: download again
     }
     if (!data) {
-      data = await overpass(q);
+      netLoads++;
+      try { data = await overpass(q); } finally { netLoads--; }
       stats.osmNet++;
       writeData(['osm', 'v1'], name, JSON.stringify(data));
     }
@@ -3580,7 +3659,10 @@ async function buildChunk(chunk) {
   sliceT = performance.now();
   chunk.state = 'building';
   buildGen++;
+  chunk.uids = []; chunk.synth = [];
+  const own = () => { buildOwner = chunk; };
   try {
+    own();
     connectPathGaps(i, j);
     // Heights must be final before meshes are built: fine terrain under this area and 300 m around it.
     let minX = i * CHUNK, maxX = (i + 1) * CHUNK, minZ = j * CHUNK, maxZ = (j + 1) * CHUNK;
@@ -3591,16 +3673,19 @@ async function buildChunk(chunk) {
         minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z);
       }
     }
+    buildOwner = null;
     await ensureTerrain(minX - 300, minZ - 300, maxX + 300, maxZ + 300);
     const measured = await loadMeasuredHeights(i, j);
-    for (const w of wayById.values()) if (w._synthetic && !w._queued) { w._queued = true; data.elements.push(w); }
+    own();
+    for (const w of wayById.values()) if (w._synthetic && !w._queued) { w._queued = true; data.elements.push(w); chunk.synth.push(w); }
     const B = newBuildingBuffers(), markPos = [], markIdx = [];
     const strips = { asphalt: newStrip(), sett: newStrip(), pavers: newStrip() }, bridgeBuf = { pos: [], idx: [] }, darkBuf = { pos: [], idx: [] };
     const curbJobs = [], curbPos = [], curbIdx = [], tints = [], zebraJobs = [], zebraCands = [];
     for (const el of data.elements) {
-      await yieldSlice();
+      buildOwner = null; await yieldSlice(); own();
       const uid = el.type[0] + el.id;
       if (seen.has(uid)) continue;
+      chunk.uids.push(uid);
       const t = el.tags || {};
       if (el.type === 'way' && t.building && el.geometry) {
         seen.add(uid); applyMeasuredHeight(t, el.geometry, measured); addRing(chunk, el.geometry, t, el.id, B);
@@ -3655,11 +3740,11 @@ async function buildChunk(chunk) {
       addZebras(w, chunk, zebraCands);
     }
     // Curbs after all roads of the area are in the hash, so junctions and driveways can cut them.
-    for (const c of curbJobs) { await yieldSlice(); addCurbs(c.p3, c.w, c.y, c.road, curbPos, curbIdx, c.bridge); }
+    for (const c of curbJobs) { buildOwner = null; await yieldSlice(); own(); addCurbs(c.p3, c.w, c.y, c.road, curbPos, curbIdx, c.bridge); }
     // Rounded junctions for nodes inside this area.
     for (const uses of nodeUse.values()) {
       if (uses.length < 2) continue;
-      await yieldSlice();
+      buildOwner = null; await yieldSlice(); own();
       const g0 = uses[0].el.geometry[uses[0].k], c = toWorld(g0.lat, g0.lon);
       if (c.x < i * CHUNK || c.x >= (i + 1) * CHUNK || c.z < j * CHUNK || c.z >= (j + 1) * CHUNK) continue;
       let arms = [], skip = false;
@@ -3691,7 +3776,7 @@ async function buildChunk(chunk) {
     // Terrain tiles already on screen around this area: push them under the new roads.
     for (const tl of [...nearTiles.tiles.values()]) {
       if (!tl.mesh) continue;
-      await yieldSlice();
+      buildOwner = null; await yieldSlice(); own();
       if (!tl.mesh) continue;
       const g = tl.mesh.geometry; g.computeBoundingBox();
       const bb = g.boundingBox;
@@ -3714,29 +3799,45 @@ async function buildChunk(chunk) {
     onChunkReady(chunk);
   } catch (e) {
     console.warn('build area', key, e);
-    chunk.state = 'error';
-  } finally { building = false; }
+    // Undo what the failed build registered (walls, built ids...), so its ways and buildings can still
+    // be built: by this area once more, or by a neighbour that has them too after a second failure.
+    buildOwner = null;
+    unloadChunk(key, chunk); unloadStats.areas--;
+    const n = (buildFails.get(key) || 0) + 1; buildFails.set(key, n);
+    if (n >= 2) { chunk.state = 'error'; chunks.set(key, chunk); }
+  } finally { building = false; buildOwner = null; }
 }
 
 let building = false;
+const buildFails = new Map();
 function updateChunks(x, z) {
   const ci = Math.floor(x / CHUNK), cj = Math.floor(z / CHUNK);
-  // Data for one ring more than is built, nearest first; at most 2 Overpass requests at a time.
-  for (const a of fetchOrder) {
-    if (activeLoads >= 2) break;
+  // Data for one ring more than is built, nearest first; at most 3 loads at a time.
+  for (const a of [...fetchOrder].sort((p, q) => Math.hypot((p.i + 0.5) * CHUNK - x, (p.j + 0.5) * CHUNK - z) - Math.hypot((q.i + 0.5) * CHUNK - x, (q.j + 0.5) * CHUNK - z))) {
+    if (activeLoads >= 3) break;
     if (!chunks.has(`${a.i},${a.j}`)) fetchChunk(a.i, a.j);
   }
-  // Build one area at a time, once all 8 neighbours have their data.
-  if (!building) for (const a of areaOrder) {
+  // Build one area at a time, once all 8 neighbours have their data: the one nearest the player first
+  // (distance from the player to the area's edge, so the area just across a nearby edge comes before
+  // the far corner of a big ring), then outwards.
+  const edgeDist = a => Math.hypot(Math.max(0, a.i * CHUNK - x, x - (a.i + 1) * CHUNK), Math.max(0, a.j * CHUNK - z, z - (a.j + 1) * CHUNK));
+  if (!building) for (const a of [...areaOrder].sort((p, q) => edgeDist(p) - edgeDist(q))) {
     const c = chunks.get(`${a.i},${a.j}`);
     if (!c || c.state !== 'data') continue;
-    let ready = true;
-    for (let dj = -1; dj <= 1 && ready; dj++) for (let di = -1; di <= 1; di++) {
-      const n = chunks.get(`${a.i + di},${a.j + dj}`);
-      if (!n || n.state === 'loading') { ready = false; break; }
+    // Neighbours' data first (bridges and ramps reach across edges), but no longer than 20 s: a slow
+    // download (Overpass took minutes when busy) must not leave the area under the player empty.
+    c.waitFrom ??= performance.now();
+    let ready = performance.now() - c.waitFrom > 20000;
+    if (!ready) {
+      ready = true;
+      for (let dj = -1; dj <= 1 && ready; dj++) for (let di = -1; di <= 1; di++) {
+        const n = chunks.get(`${a.i + di},${a.j + dj}`);
+        if (!n || n.state === 'loading') { ready = false; break; }
+      }
     }
     if (ready) { building = true; buildChunk(c); break; }
   }
+  unloadFar(x, z);
   // Visibility by distance: only when the area, the toggles or the set of built areas change.
   const visKey = `${ci},${cj},${buildingsVisible},${roadsVisible},${buildGen},${chunks.size}`;
   if (visKey === lastVisKey) return;
@@ -3749,6 +3850,97 @@ function updateChunks(x, z) {
   }
 }
 let lastVisKey = '';
+
+/**
+ * Areas far behind the player are unloaded: meshes and textures go back to the GPU and the garbage
+ * collector, and everything the build put into the shared lookups (walls, road surfaces, decks,
+ * traffic and pedestrian roads, built OSM ids) is taken out again, so the area is built afresh when
+ * the player comes back. Without this every area ever visited stayed in memory and kept growing the
+ * lists the game walks every frame, until loading slowed to a stop.
+ * Kept: areas up to RINGS + 1 rings away (the built 7x7 plus the ring of data their builds need).
+ * An area also stays while anything it built (a long road, a building, a track) reaches into the
+ * kept block, or while one of its background jobs (photos, trees, zebras, stops) is running.
+ */
+let unloadAt = 0;
+const unloadStats = { areas: 0, terrain: 0 };
+function unloadFar(x, z) {
+  const now = performance.now(); if (now < unloadAt) return;
+  unloadAt = now + 1500;
+  const ci = Math.floor(x / CHUNK), cj = Math.floor(z / CHUNK), KR = RINGS + 1;
+  const kx0 = (ci - KR) * CHUNK, kx1 = (ci + KR + 1) * CHUNK, kz0 = (cj - KR) * CHUNK, kz1 = (cj + KR + 1) * CHUNK;
+  let done = 0;
+  for (const [key, c] of [...chunks]) {
+    if (done >= 3) break;
+    if (Math.max(Math.abs(c.i - ci), Math.abs(c.j - cj)) <= KR) continue;
+    if (c.state === 'data') { chunks.delete(key); done++; unloadStats.areas++; continue; }   // its ways stay registered
+    if (c.state !== 'ready') continue;
+    if (!c.extrasDone || extraQueue.includes(c) || areaQueue.includes(c) || zebraQueue.includes(c) || c === extraCur || c === areaCur || c === zebraCur || c.parkScan === 'busy') continue;
+    if (!c.reach) {
+      let x0 = c.i * CHUNK, x1 = x0 + CHUNK, z0 = c.j * CHUNK, z1 = z0 + CHUNK;
+      const grow = p => { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.z < z0) z0 = p.z; if (p.z > z1) z1 = p.z; };
+      for (const r of c.roads) r.pts.forEach(grow);
+      for (const e of c.bList || []) e.pts?.forEach(grow);
+      for (const w of c.rails || []) w._w.forEach(grow);
+      c.reach = [x0, z0, x1, z1];
+    }
+    const [rx0, rz0, rx1, rz1] = c.reach;
+    if (rx1 > kx0 && rx0 < kx1 && rz1 > kz0 && rz0 < kz1) continue;
+    unloadChunk(key, c); done++;
+  }
+  // Fine terrain far from everything still loaded: the coarse grid covers it meanwhile.
+  if (!done) {
+    const size = 2 * PI_R / 2 ** TERRAIN_Z, lim = (KR + 2) * CHUNK;
+    for (const [k, p] of terrainPending) {
+      const [zz, tx, ty] = k.split('/').map(Number); if (zz !== TERRAIN_Z || !terrainTiles.has(k)) continue;
+      const cx = ((tx + 0.5) * size - PI_R - OX) * K, cz = -((PI_R - (ty + 0.5) * size) - OY) * K;
+      if (Math.max(Math.abs(cx - x), Math.abs(cz - z)) < lim + size * K) continue;
+      terrainTiles.delete(k); terrainPending.delete(k); unloadStats.terrain++;
+      void p;
+    }
+  }
+}
+function disposeObject(root) {
+  root.parent?.remove(root);
+  root.traverse(o => {
+    o.geometry?.dispose();
+    for (const m of [o.material, o.userData?.plainMaterial, o.userData?.imageryMaterial].flat()) {
+      if (!m || !m.dispose) continue;
+      m.map?.dispose(); m.dispose();
+    }
+    o.dispose?.();
+  });
+}
+function unloadChunk(key, c) {
+  chunks.delete(key);
+  c.state = 'unloaded';
+  const objs = new Set([...(c.buildingMeshes || []), ...(c.roadMeshes || []), ...(c.extraMeshes || []), ...(c.railMeshes || [])]);
+  for (const o of objs) if (o) disposeObject(o);
+  for (const [h, sg] of c.segs || []) hashRemove(h, sg);
+  for (const [h, sg] of c.railLog || []) hashRemove(h, sg);
+  if (c.tris?.length) {
+    const gone = new Set(c.tris);
+    for (const [k, l] of surfTris) { const f = l.filter(t => !gone.has(t)); if (f.length !== l.length) { if (f.length) surfTris.set(k, f); else surfTris.delete(k); } }
+  }
+  for (const u of c.uids || []) seen.delete(u);
+  for (const w of c.synth || []) w._queued = false;
+  for (const w of c.rails || []) { extraBuilt.delete(w.id); w._builtY = null; }
+  // Traffic and pedestrians: the roads of this area leave the networks (nobody drives there: it is
+  // well over a kilometre away, past where cars and people are kept).
+  const roads = new Set(c.roads);
+  for (let k = trafficRoads.length - 1; k >= 0; k--) if (roads.has(trafficRoads[k])) trafficRoads.splice(k, 1);
+  for (const [id, arr] of trafficNodes) { const f = arr.filter(e => !roads.has(e.road)); if (f.length !== arr.length) { if (f.length) trafficNodes.set(id, f); else trafficNodes.delete(id); } }
+  for (let k = traffic.length - 1; k >= 0; k--) if (roads.has(traffic[k].road) && traffic[k] !== car) { despawn(traffic[k]); traffic.splice(k, 1); }
+  for (let k = pedRoads.length - 1; k >= 0; k--) if (roads.has(pedRoads[k])) pedRoads.splice(k, 1);
+  for (let k = stopParts.length - 1; k >= 0; k--) { let o = stopParts[k].obj; while (o.parent && o.parent !== scene) o = o.parent; if (objs.has(o) || !o.parent) stopParts.splice(k, 1); }
+  builtStops.delete(key);
+  waterChunks.delete(key);
+  const ids = new Set((c.bList || []).map(e => e.id));
+  for (let k = leanGrids.length - 1; k >= 0; k--) if (ids.has(leanGrids[k].id)) leanGrids.splice(k, 1);
+  for (const id of ids) if (photoBuildings.has(id)) dropPhotoBuilding(id, true);
+  c.roads = []; c.bList = null; c.tints = null; c.segs = null; c.tris = null; c.railLog = null; c.buildingMeshes = []; c.roadMeshes = []; c.extraMeshes = [];
+  lastVisKey = '';
+  unloadStats.areas++;
+}
 
 function closestOnSeg(px, pz, s) {
   const dx = s.bx - s.ax, dz = s.bz - s.az, L = dx * dx + dz * dz;
@@ -4379,6 +4571,54 @@ function trafficCollisions() {
     }
   }
 }
+/** The next junction ahead of a traffic car on its road (a node shared with another traffic road). */
+function nextJunction(c) {
+  let best = null;
+  for (const n of c.road.nodes) {
+    const ds = (n.d - c.s) * c.dir;
+    if (ds <= 0 || (best && ds >= best.dist)) continue;
+    if (!(trafficNodes.get(n.id) || []).some(e => e.road !== c.road)) continue;
+    best = { id: n.id, dist: ds, p: c.road.path[n.pi] };
+  }
+  return best;
+}
+const roadRank = r => ROAD_RANK[r.type.replace('_link', '')] || 0;
+const onRoundabout = r => r.tags?.junction === 'roundabout' || r.tags?.junction === 'circular';
+/**
+ * Right of way at a junction (no signs or lights are mapped): a car gives way to a vehicle coming
+ * towards the junction from its right on a crossing road — the right-hand rule. Two exceptions stand
+ * in for the signs real junctions have: a car on a smaller road gives way to the bigger one whatever
+ * the side (a main street does not stop for every side street), and cars entering a roundabout give
+ * way to those on it. Four cars waiting on each other (all of them have someone on the right) would
+ * wait forever: after 4 s of waiting a car goes.
+ */
+function mustYield(c, J) {
+  if (!J || J.dist < 2 || J.dist > 30 || c.goUntil > performance.now()) return false;
+  const fx = Math.sin(c.heading), fz = Math.cos(c.heading), rx = -fz, rz = fx;
+  const mine = roadRank(c.road), myRing = onRoundabout(c.road);
+  const check = (ox, oz, vx, vz, road) => {
+    const tx = J.p.x - ox, tz = J.p.z - oz, d = Math.hypot(tx, tz);
+    if (d > 30 || d < 1) return false;
+    const sp = Math.hypot(vx, vz); if (sp < 0.5) return false;
+    const ux = vx / sp, uz = vz / sp;
+    if ((ux * tx + uz * tz) / d < 0.6) return false;           // not heading for this junction
+    if (d / sp > 6) return false;                               // too far off to matter yet
+    if (Math.abs(ux * fx + uz * fz) > 0.75) return false;       // same or opposite direction: not crossing
+    if (road) {
+      const theirs = roadRank(road), ring = onRoundabout(road);
+      if (myRing !== ring) return ring;                         // on the roundabout first
+      if (theirs !== mine) return theirs > mine;                // bigger road first
+    }
+    return (ox - J.p.x) * rx + (oz - J.p.z) * rz > 2;           // from the right
+  };
+  for (const o of traffic) {
+    if (o === c || o.phys || o.parked || !o.nextJ || o.nextJ.id !== J.id) continue;
+    if (check(o.x, o.z, Math.sin(o.heading) * o.speed, Math.cos(o.heading) * o.speed, o.road)) return true;
+  }
+  // The player's car: no road known, so only the right-hand rule.
+  if (mode === 'car' && check(state.x, state.z, state.vx, state.vz, null)) return true;
+  return false;
+}
 function updateTraffic(dt) {
   trafficCollisions();
   if (traffic.filter(c => !c.parked).length < TRAFFIC_MAX && Math.random() < dt * 4) spawnTraffic();
@@ -4407,6 +4647,14 @@ function updateTraffic(dt) {
       const dx = x - c.x, dz = z - c.z, ahead = dx * hx + dz * hz, side = Math.abs(dx * hz - dz * hx);
       if (ahead > 0 && ahead < 22 && side < 1 + rc.width / 2) gap = Math.min(gap, ahead - 0.5);
     }
+    // Right of way: stop before the junction (≈5 m short of its centre) while something has priority.
+    c.nextJ = nextJunction(c);
+    c.yielding = mustYield(c, c.nextJ);
+    if (c.yielding) {
+      gap = Math.min(gap, c.nextJ.dist + 1);
+      c.yieldT = c.speed < 0.5 ? (c.yieldT || 0) + dt : c.yieldT || 0;
+      if (c.yieldT > 4) { c.goUntil = performance.now() + 3000; c.yieldT = 0; }
+    } else c.yieldT = 0;
     const target = gap < 18 ? c.road.speed * Math.max(0, (gap - 6) / 12) : c.road.speed;
     c.speed += Math.max(-8 * dt, Math.min(2.5 * dt, target - c.speed));
     // Advance; handle nodes passed on the way.
@@ -4580,7 +4828,10 @@ function pushOutOfVehicles(p, r, boxes) {
 }
 function collide() {
   // No jumping through walls between frames (front, middle and back of the body).
-  if (state._px !== undefined) {
+  // Only between two consecutive driving frames: after a teleport (calling the car, putting it back
+  // on the road, taking over another car) the last position is not where the car came from.
+  const nowT = performance.now();
+  if (state._px !== undefined && nowT - state._pt < 120 && Math.hypot(state.x - state._px, state.z - state._pz) < 8) {
     const fx0 = Math.sin(state._ph), fz0 = Math.cos(state._ph), fx1 = Math.sin(state.heading), fz1 = Math.cos(state.heading);
     for (const off of [1.55 * CAR_SCALE, 0, -1.6 * CAR_SCALE]) {
       const ox = state._px + fx0 * off, oz = state._pz + fz0 * off, nx = state.x + fx1 * off, nz = state.z + fz1 * off;
@@ -4656,7 +4907,7 @@ function collide() {
     shake = Math.min(1.2, shake + impact * 0.05);
     thud(impact);
   }
-  state._px = state.x; state._pz = state.z; state._ph = state.heading;
+  state._px = state.x; state._pz = state.z; state._ph = state.heading; state._pt = nowT;
 }
 
 function snapToRoad(x, z, radius) {
@@ -4669,7 +4920,7 @@ function snapToRoad(x, z, radius) {
   if (t.oneway === '-1') { fx = -fx; fz = -fz; }
   // Start in the rightmost lane of the travel direction (right-hand traffic); right = (-fz, fx).
   const li = laneInfo(t), laneW = r.w / Math.max(1, li.lanes), off = r.w / 2 - laneW / 2;
-  state.x = hit.x - fz * off; state.z = hit.z + fx * off;
+  state.x = hit.x - fz * off; state.z = hit.z + fx * off; state._px = undefined;
   state.heading = Math.atan2(fx, fz);
   state.vx = state.vz = 0; state.steer = 0; state.air = false; state.vy = 0;
   return true;
@@ -4726,7 +4977,7 @@ function updateCarPose(dt) {
 function teleport(place) {
   if (mode !== 'car') { mode = 'car'; boat = null; rideV = null; }
   const p = toWorld(place.lat, place.lon);
-  state.x = p.x; state.z = p.z; state.vx = state.vz = 0; state.air = false; state.vy = 0;
+  state.x = p.x; state.z = p.z; state.vx = state.vz = 0; state.air = false; state.vy = 0; state._px = undefined;
   state.frozen = false;
   state.spawnPending = { x: p.x, z: p.z };
   const c = chunks.get(`${Math.floor(p.x / CHUNK)},${Math.floor(p.z / CHUNK)}`);
@@ -4940,7 +5191,7 @@ const extraWays = new Map();       // OSM id -> way (with _w), shared by all are
 const extraRels = new Map();       // OSM id -> relation
 const extraBuilt = new Set();      // railway ids already drawn
 const extraQueue = [];
-let extraBusy = false, extraActive = 0;
+let extraBusy = false, extraActive = 0, extraCur = null;
 const extraStats = { areas: 0, water: 0, rails: 0, boats: 0 };
 
 function queueExtras(chunk) { extraQueue.push(chunk); pumpExtras(); }
@@ -4950,8 +5201,9 @@ async function pumpExtras() {
   while (extraQueue.length) {
     const d = c => Math.hypot((c.i + 0.5) * CHUNK - view.x, (c.j + 0.5) * CHUNK - view.z);
     extraQueue.sort((a, b) => d(a) - d(b));
-    const chunk = extraQueue.shift();
+    const chunk = extraQueue.shift(); extraCur = chunk;
     try { await buildExtras(chunk); extraStats.areas++; } catch (e) { console.warn('extras', chunk.i, chunk.j, e); }
+    extraCur = null; chunk.extrasDone = true;
   }
   extraBusy = false;
 }
@@ -5191,7 +5443,9 @@ function nearOtherTrack(x, z, self, r) {
 }
 function indexRailEnds(w) {
   if (w._endsIndexed) return; w._endsIndexed = true;
+  const owner = buildOwner; buildOwner = null;   // registered for good, not part of an area's build
   for (let k = 0; k < w._w.length - 1; k++) hashInsert(railHash, { ax: w._w[k].x, az: w._w[k].z, bx: w._w[k + 1].x, bz: w._w[k + 1].z, w });
+  buildOwner = owner;
   for (const p of [w._w[0], w._w[w._w.length - 1]]) {
     const k = railEndKey(p); let a = railEnds.get(k); if (!a) railEnds.set(k, a = []); a.push(w);
   }
@@ -5273,24 +5527,32 @@ function roadSurfaceAt(x, z, maxY = Infinity) {
 function railProfile(w) {
   if (w._rp && w._rpGen === buildGen) return w._rp;
   const raw = railProfileRaw(w);
-  if (w.tags.railway !== 'tram') { w._rp = raw; w._rpGen = buildGen; return raw; }
+  // Parallel tracks share one level: each track follows the terrain model on its own, and where that
+  // model holds platforms, roofs or embankment edges, neighbouring tracks ended up at different heights
+  // and the ballast between them was tilted (the station tracks by Podwale Grodzkie). Each point takes
+  // the mean height of the parallel tracks next to it: a tram's other track 1.5–4.8 m away, a railway's
+  // tracks up to 12 m away (about two tracks either side) unless they are on a clearly different level.
+  const tram = w.tags.railway === 'tram', maxD = tram ? 4.8 : 12, wb = isBridge(w.tags), wt = isRailTunnel(w.tags);
+  if (wt) { w._rp = raw; w._rpGen = buildGen; return raw; }
+  w._rpBusy = true;
   const p3 = raw.p3.map((p, k) => {
     let sum = p.y, cnt = 1;
     const a = raw.p3[Math.max(0, k - 1)], b = raw.p3[Math.min(raw.p3.length - 1, k + 1)], tx = b.x - a.x, tz = b.z - a.z, tl = Math.hypot(tx, tz) || 1;
     const seen = new Set();
-    for (const sg of hashQuery(railHash, p.x, p.z, 5, null)) {
+    for (const sg of hashQuery(railHash, p.x, p.z, maxD + 0.5, null)) {
       const o = sg.w;
-      if (o === w || seen.has(o) || o.tags.railway !== 'tram' || o._rpBusy) continue;
+      if (o === w || seen.has(o) || (o.tags.railway === 'tram') !== tram || o._rpBusy || isBridge(o.tags) !== wb || isRailTunnel(o.tags)) continue;
       const sx = sg.bx - sg.ax, sz = sg.bz - sg.az, sl = Math.hypot(sx, sz) || 1;
       if (Math.abs((sx * tx + sz * tz) / (sl * tl)) < 0.9) continue;
       const q = closestOnSeg(p.x, p.z, sg), dq = Math.hypot(q.x - p.x, q.z - p.z);
-      if (dq < 1.5 || dq > 4.8) continue;   // the other track of a double track (centres ~3–4 m apart)
+      if (dq < 1.5 || dq > maxD) continue;   // the track itself, or too far
       const R = railProfileRaw(o).p3; let best = null, bd = 3;
       for (const r of R) { const e = Math.hypot(r.x - q.x, r.z - q.z); if (e < bd) { bd = e; best = r; } }
-      if (best) { seen.add(o); sum += best.y; cnt++; }
+      if (best && Math.abs(best.y - p.y) < 2.5) { seen.add(o); sum += best.y; cnt++; }
     }
     return { ...p, y: sum / cnt };
   });
+  w._rpBusy = false;
   const hidden = p3.map(p => isRailTunnel(w.tags) || p.h - p.y > 8);
   const onRoad = p3.map(p => roadSurfaceAt(p.x, p.z, p.y + 0.6) !== null);
   w._rp = { p3, hidden, onRoad, alongRoad: raw.alongRoad, bridge: p3.map((p, k) => !onRoad[k] && (isBridge(w.tags) || p.y - p.h > 1.5)) };
@@ -5384,7 +5646,18 @@ function railProfileRaw(w) {
     });
   }
   if (tram) {
-    // Trams (also on their viaducts) keep the road-held heights and 6% ramps computed above.
+    // Trams keep the road-held heights and 6% ramps computed above. On a viaduct of their own the road
+    // holds only the points within its width, and the deck sagged between them (the tram viaducts beside
+    // Podwale Grodzkie rose and fell by ~1 m): a tram viaduct deck is level at its highest point.
+    if (bridge && L < 400) { const top = Math.max(...y); y = y.map(() => top); }
+    // ...and the tracks joining such a level deck ramp up to it (6%), so the rails stay continuous.
+    else if (!bridge) for (const [end, pd] of [[P[0], 0], [P[P.length - 1], L]])
+      for (const nb of railNeighbours(end, w)) {
+        if (!isBridge(nb.tags) || nb.tags.railway !== 'tram' || nb._rpBusy) continue;
+        const R = railProfileRaw(nb).p3, nbStart = Math.hypot(nb._w[0].x - end.x, nb._w[0].z - end.z) < 1.5;
+        const deck = (nbStart ? R[0] : R[R.length - 1]).y;
+        y = y.map((v, k) => Math.max(v, deck - G * Math.abs(pts[k].d - pd)));
+      }
   } else if (bridge) {
     // Level deck over everything below it.
     let top = Math.max(y[0], y[n - 1]);
@@ -5555,6 +5828,7 @@ function addPortal(p, q, openW, buf, H = 5.6) {
  */
 function buildChunkRails(chunk) {
   for (const [h, sg] of chunk.railLog || []) hashRemove(h, sg);
+  const owner = buildOwner; buildOwner = null;   // rail segments are kept in railLog instead
   for (const m of chunk.railMeshes || []) { scene.remove(m); m.geometry.dispose(); const i = chunk.extraMeshes.indexOf(m); if (i >= 0) chunk.extraMeshes.splice(i, 1); }
   const buf = { bed: { pos: [], idx: [], uv: [] }, tbed: { pos: [], idx: [], uv: [] }, groove: { pos: [], idx: [] }, bank: { pos: [], idx: [] }, rail: { pos: [], idx: [] }, pole: { pos: [], idx: [] },
     portal: { pos: [], idx: [] }, dark: { pos: [], idx: [] }, bridge: { pos: [], idx: [] }, wire: [] };
@@ -5562,7 +5836,7 @@ function buildChunkRails(chunk) {
   for (const w of chunk.rails) {
     try { buildRail(w, buf); if (!w._builtY) extraStats.rails++; w._builtY = w._rp.p3.map(p => p.y); } catch (e) { console.warn('rail', w.id, e); }
   }
-  chunk.railLog = hashLog; hashLog = null;
+  chunk.railLog = hashLog; hashLog = null; buildOwner = owner;
   chunk.railMeshes = buildRailMeshes(buf);
   chunk.extraMeshes.push(...chunk.railMeshes);
 }
@@ -5584,7 +5858,12 @@ function checkRailHeights() {
       if (budget-- <= 0) return;
       w._chkGen = buildGen;
       const P = railProfile(w).p3;
-      if (P.length !== w._builtY.length || P.some((p, k) => Math.abs(p.y - w._builtY[k]) > 0.25)) { moved = true; break; }
+      const changed = P.length !== w._builtY.length ? P.map(() => true) : P.map((p, k) => Math.abs(p.y - w._builtY[k]) > 0.25);
+      if (!changed.some(Boolean)) continue;
+      // Never move (or hide) a track under or right beside the player: the rebuild waits until the
+      // player is 60 m away from every point that changed (the track vanished from under a moving car).
+      if (P.some((p, k) => changed[k] && Math.hypot(p.x - view.x, p.z - view.z) < 60)) { w._chkGen = -1; continue; }
+      moved = true; break;
     }
     if (moved) { buildChunkRails(c); railStats.rebuilt++; return; }
   }
@@ -5862,7 +6141,8 @@ async function buildExtras(chunk) {
   try {
     const green = await loadGreen(chunk.i, chunk.j);
     const canopy = await canopyRaster(chunk).catch(() => null);
-    chunk.extraMeshes.push(...buildGreen(chunk, green, canopy));
+    buildOwner = chunk;
+    try { chunk.extraMeshes.push(...buildGreen(chunk, green, canopy)); } finally { buildOwner = null; }
   } catch (e) { console.warn('green', chunk.i, chunk.j, e); }
   // Terrain tiles here: under the new rail corridors (cuttings) as well.
   for (const tl of nearTiles.tiles.values()) {
@@ -6547,6 +6827,10 @@ function stopSignTex(s) {
 function buildStopsForChunk(chunk) {
   const key = chunk.i + ',' + chunk.j; if (builtStops.has(key) || !transit.ready) return;
   builtStops.add(key);
+  buildOwner = chunk;
+  try { buildStopsInner(chunk); } finally { buildOwner = null; }
+}
+function buildStopsInner(chunk) {
   const x0 = chunk.i * CHUNK, z0 = chunk.j * CHUNK, g = new THREE.Group();
   const glass = new THREE.MeshStandardMaterial({ color: 0xbfd4de, transparent: true, opacity: 0.35, roughness: 0.1 });
   const frame = mtc(0x4a4f55), poleM = mtc(0x8c9096);
@@ -7355,7 +7639,7 @@ function takeOverCar(c) {
   c.mesh.traverse(o => { if (o.isMesh && o.material === tpl.tailMat) o.material = tailMat; });
   car = { group: c.mesh, wheels: pivots.map(p => p.children[0]), frontPivots: pivots.slice(0, 2), tailMat, paint: c.paint, model: CAR_MODELS[c.model], modelName: c.model };
   const fx = Math.sin(c.heading), fz = Math.cos(c.heading), sp = c.phys ? 0 : c.speed;
-  Object.assign(state, { x: c.x, z: c.z, y: c.y, heading: c.heading, vx: c.phys ? c.vx : fx * sp * 0.2, vz: c.phys ? c.vz : fz * sp * 0.2, steer: 0, air: false, vy: 0, pitch: 0, roll: 0 });
+  Object.assign(state, { _px: undefined, x: c.x, z: c.z, y: c.y, heading: c.heading, vx: c.phys ? c.vx : fx * sp * 0.2, vz: c.phys ? c.vz : fz * sp * 0.2, steer: 0, air: false, vy: 0, pitch: 0, roll: 0 });
   // The driver: out of the left door, then off along the nearest footway or street.
   const dx = c.x + fz * 0.95, dz = c.z - fx * 0.95;   // just outside the driver's door
   let best = null, bd = 60;
@@ -7441,7 +7725,9 @@ let camMode = 0, camDist = 9, camInit = true, shake = 0;
 let camSwitchAt = -1e9, camSwitchSeen = -1e9, camWorldYaw = 0;
 const CAM_GLIDE_MS = 1100;
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
-addEventListener('wheel', e => { if (paused || e.target !== canvas) return; camDist = Math.max(2.5, Math.min(60, camDist * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: true });
+addEventListener('wheel', e => {
+  if (bigMap && !paused) { bigScale = Math.max(0.08, Math.min(3, bigScale * (e.deltaY > 0 ? 0.85 : 1.18))); drawMinimap(); return; }
+  if (paused || e.target !== canvas) return; camDist = Math.max(2.5, Math.min(60, camDist * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: true });
 // Mouse look: while driving the pointer is locked (hidden) and every mouse move turns the camera;
 // the middle button resets it, and it drifts back behind the car 1.5 s after the mouse stops.
 let camYaw = 0, camPitch = 0, lastDrag = 0, menuOpenedAt = 0;
@@ -7523,18 +7809,28 @@ function updateCamera(dt) {
 
 const mini = document.getElementById('minimap').getContext('2d');
 const ROAD_W = { motorway: 4, trunk: 4, primary: 3.5, secondary: 3, tertiary: 2.5, residential: 1.6, unclassified: 1.6, living_street: 1.3, service: 1 };
-let miniLast = null;
+let miniLast = null, bigMap = false, bigScale = 0.35;
+/** M: the minimap fills the screen (and back). */
+function toggleBigMap() {
+  bigMap = !bigMap;
+  const el = document.getElementById('mini'), cv = document.getElementById('minimap');
+  el.classList.toggle('big', bigMap);
+  if (bigMap) { cv.width = Math.round(el.clientWidth - 12); cv.height = Math.round(el.clientHeight - 12); }
+  else { cv.width = 200; cv.height = 200; }
+  miniLast = null; drawMinimap();
+}
+addEventListener('resize', () => { if (bigMap) { bigMap = false; toggleBigMap(); } });
 function drawMinimap() {
   // Redrawn only when the view moved (or turned) noticeably: drawing every road path is not cheap.
-  const st = [view.x, view.z, view.heading];
-  if (miniLast && Math.hypot(st[0] - miniLast[0], st[1] - miniLast[1]) < 1.5 && Math.abs(st[2] - miniLast[2]) < 0.04) return;
+  const st = [view.x, view.z, view.heading, bigScale];
+  if (miniLast && Math.hypot(st[0] - miniLast[0], st[1] - miniLast[1]) < 1.5 && Math.abs(st[2] - miniLast[2]) < 0.04 && st[3] === miniLast[3]) return;
   miniLast = st;
-  const W = 200, S = 0.55, cx = W / 2, cy = W / 2;
-  mini.fillStyle = '#1b2733'; mini.fillRect(0, 0, W, W);
-  const range = W / 2 / S + 20;
+  const W = mini.canvas.width, H = mini.canvas.height, S = bigMap ? bigScale : 0.55, cx = W / 2, cy = H / 2;
+  mini.fillStyle = '#1b2733'; mini.fillRect(0, 0, W, H);
+  const range = Math.max(W, H) / 2 / S + 20, R = Math.min(3, Math.ceil(range / CHUNK));
   const ci = Math.floor(view.x / CHUNK), cj = Math.floor(view.z / CHUNK);
   const near = [];
-  for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+  for (let dj = -R; dj <= R; dj++) for (let di = -R; di <= R; di++) {
     const c = chunks.get(`${ci + di},${cj + dj}`); if (c && c.state === 'ready') near.push(c);
   }
   mini.fillStyle = '#4a5a6a';
@@ -7548,7 +7844,7 @@ function drawMinimap() {
   mini.lineCap = 'round';
   for (const c of near) for (const r of c.roads) {
     const w = ROAD_W[r.type]; if (!w) continue;
-    mini.strokeStyle = r.type === 'service' ? '#7f8b96' : '#e9e3d3'; mini.lineWidth = w;
+    mini.strokeStyle = r.type === 'service' ? '#7f8b96' : '#e9e3d3'; mini.lineWidth = bigMap ? Math.max(1, w * S / 0.55) : w;
     mini.beginPath();
     r.pts.forEach((p, i) => { const X = cx + (p.x - view.x) * S, Y = cy + (p.z - view.z) * S; i ? mini.lineTo(X, Y) : mini.moveTo(X, Y); });
     mini.stroke();
@@ -7559,6 +7855,7 @@ function drawMinimap() {
   mini.fillStyle = '#e8b23a'; mini.beginPath(); mini.moveTo(0, 8); mini.lineTo(5, -5); mini.lineTo(-5, -5); mini.closePath(); mini.fill();
   mini.restore();
   mini.fillStyle = '#fff'; mini.font = 'bold 12px sans-serif'; mini.fillText('N', cx - 4, 13);
+  if (bigMap) { mini.font = '12px sans-serif'; mini.fillText('M – zamknij · kółko myszy – przybliż / oddal', 10, H - 10); }
 }
 
 const elKmh = document.getElementById('kmh');
@@ -7592,7 +7889,8 @@ function updateHud(vF) {
   const line = (t) => { const d = document.createElement('div'); d.textContent = t; st.appendChild(d); };
   line(activeSource().name);
   line(`${ll.lat.toFixed(5)}°N, ${ll.lon.toFixed(5)}°E`);
-  if (started && ringLoading >= 0) line(`Budynki: wczytuję obszary w pierścieniu ${ringLoading} z ${RINGS}`);
+  if (started && ringLoading >= 0) line(`Budynki: wczytuję obszary w pierścieniu ${ringLoading} z ${RINGS}` +
+    (netLoads ? ` · pobieram dane OSM z internetu (${netLoads} ${netLoads === 1 ? 'obszar' : 'obszary'} naraz, ~0,5–2 min każdy)` : ''));
   line(`Wysokość: ${view.y.toFixed(1)} m n.p.m. · teren: ${terrainStats.decoder || '…'}, poprawione piksele ${terrainStats.fixed}` + (terrainStats.failed ? `, brak ${terrainStats.failed} kafelków` : ''));
   line(dataDir
     ? `Dane w „${gameDir.name}/dane”: z dysku ${stats.tilesDisk + stats.osmDisk}, pobrane ${stats.tilesNet + stats.osmNet}` +
@@ -7730,7 +8028,7 @@ addEventListener('keydown', e => {
   keys.add(e.code);
   switch (e.code) {
     case 'Digit1': case 'Digit2': case 'Digit3': case 'Digit4': setSource(+e.code.slice(5) - 1); break;
-    case 'KeyM': setSource(SOURCES.indexOf(source) + 1); break;
+    case 'KeyM': toggleBigMap(); break;
     case 'KeyB': buildingsVisible = !buildingsVisible; toast(buildingsVisible ? 'Budynki: widoczne' : 'Budynki: ukryte (kolizje dalej działają)', 2000); break;
     case 'KeyU': roadsVisible = !roadsVisible; toast(roadsVisible ? 'Drogi 3D: widoczne' : 'Drogi 3D: ukryte', 1500); break;
     case 'KeyT':
@@ -7974,7 +8272,7 @@ function frame() {
   if (miniTimer <= 0) { sec('minimap', drawMinimap); miniTimer = 0.2; }
   sec('render', () => renderer.render(scene, camera));
 }
-window.gdanskDebug = { passageStats, findPassages, CHEAT, heli, callHeli, stopParts, renderer, prof, photoSampler, rectPixels, carScore, median3, get parkBusy() { return parkBusy; }, parkStats, updateParking, scanParking, parkingSlots, landmarkStats, makeRailCar, railStats, checkRailHeights, tramAnchors, parallelRoadY, get parallelBoth() { return parallelBoth; }, setCam(y, p) { camYaw = y; camPitch = p; }, makeBoat, orthoTile, loadTileBlob, SOURCES, photoBuildings, pbStats, leanStats, busLanePoint, seatDriver, seatPassengers, makeSitter, takeOverCar, callCar, get car() { return car; }, transit, createBus, tripsNow, patternPos, roadSurfaceAt, patternsNear, makeBus, spawnBus, tryBoard, alight, get rideV() { return rideV; }, stopStats, builtStops, loadTransit, get cam() { return { camYaw, camPitch, camDist, camMode }; }, camera, scene, THREE, spawnRailVehicle, collide, updateRailVehicles, railWays, railVehicles, traffic, makeCar, waterChunks, stepBoat, keys, get mode() { return mode; }, walker, boats, peds, view, waterAt, railProfile, extraWays, extraStats, toggleVehicle, state, chunks, wayById, finalProfile, nearTiles2: () => nearTiles, measuredStats, wallHash, traffic, laneInfo, roadWidth, filletLine, roadProfile, surfaceAt, heightAt, terrainStats, stats, nearTiles, wallHash, toWorld, worldToLatLon, zebraStats, photoZebra, snapToRoad, roadGroundLimit, corridorHash, facadeStyle, globalSG, ownProfile, get topo() { return { topoOk, topoFail, topoFallbackActive }; } };
+window.gdanskDebug = { mustYield, unloadStats, unloadChunk, get seenSize() { return seen.size; }, trafficRoads, pedRoads, roadHash, terrainTiles, surfTris, deckHash, passageStats, findPassages, CHEAT, heli, callHeli, stopParts, renderer, prof, photoSampler, rectPixels, carScore, median3, get parkBusy() { return parkBusy; }, parkStats, updateParking, scanParking, parkingSlots, landmarkStats, makeRailCar, railStats, checkRailHeights, tramAnchors, parallelRoadY, get parallelBoth() { return parallelBoth; }, setCam(y, p) { camYaw = y; camPitch = p; }, makeBoat, orthoTile, loadTileBlob, SOURCES, photoBuildings, pbStats, leanStats, busLanePoint, seatDriver, seatPassengers, makeSitter, takeOverCar, callCar, get car() { return car; }, transit, createBus, tripsNow, patternPos, roadSurfaceAt, patternsNear, makeBus, spawnBus, tryBoard, alight, get rideV() { return rideV; }, stopStats, builtStops, loadTransit, get cam() { return { camYaw, camPitch, camDist, camMode }; }, camera, scene, THREE, spawnRailVehicle, collide, updateRailVehicles, railWays, railVehicles, traffic, makeCar, waterChunks, stepBoat, keys, get mode() { return mode; }, walker, boats, peds, view, waterAt, railProfile, extraWays, extraStats, toggleVehicle, state, chunks, wayById, finalProfile, nearTiles2: () => nearTiles, measuredStats, wallHash, traffic, laneInfo, roadWidth, filletLine, roadProfile, surfaceAt, heightAt, terrainStats, stats, nearTiles, wallHash, toWorld, worldToLatLon, zebraStats, photoZebra, snapToRoad, roadGroundLimit, corridorHash, facadeStyle, globalSG, ownProfile, get topo() { return { topoOk, topoFail, topoFallbackActive }; } };
 frame();
 </script>
 </body>
